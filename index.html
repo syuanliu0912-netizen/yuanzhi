@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卞元植｜素拉的東西</title>
+<meta name="claude:search" content="一個兩條路線的互動小說網頁。從桌上的兩張票根選一條：搭凌晨的夜班公車、收到陌生人的簡訊，或翻一支手機裡多年的聊天紀錄。深色桌面、紙張與手機介面，點一下推進劇情，玩完會在桌上收集小物。">
+<style>
+html,body{margin:0}
+body{min-height:100vh;background:#1b1714 radial-gradient(120% 70% at 50% 0%,#3a312a 0%,#231e1a 55%,#161210 100%) fixed;color:#e9e2d6;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:hidden}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.hand{font-family:"Kaiti TC","STKaiti","KaiTi","BiauKai",serif}
+.page{position:relative;max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:18px}
+.top a{color:#e9c84c;text-decoration:none;border:1.5px solid #e9c84c;border-radius:4px;padding:4px 10px}
+.top span{color:#a79c8c;letter-spacing:2px}
+.paper{background:#f6f1e6;color:#2c2824;box-shadow:0 10px 22px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);position:relative}
+.tape{position:absolute;width:64px;height:20px;background:rgba(233,226,200,.62);top:-9px;left:50%;margin-left:-32px;transform:rotate(-4deg)}
+
+/* 入口 */
+#desk h1{text-align:center;font-size:34px;letter-spacing:.1em;margin:6px 0 4px;color:#f3ecdf;font-weight:700}
+#desk .sub{text-align:center;font-size:13px;color:#b9ae9e;margin-bottom:28px}
+.tk{display:flex;width:94%;margin:0 auto 22px;border-radius:4px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;transition:transform .2s;box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.tk:active{transform:scale(.97)!important}
+.tk .mn{flex:1;padding:14px 14px 14px 16px}
+.tk .sb{flex:0 0 54px;border-left:2px dashed rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:11px;letter-spacing:.2em}
+.tk .tg{font-size:10px;letter-spacing:.2em;opacity:.75}
+.tk b{display:block;font-size:21px;letter-spacing:.06em;margin:2px 0 4px}
+.tk .tm{font-size:12px;opacity:.85}
+.tk.a{background:#d9e3d6;color:#1e3428;transform:rotate(1.5deg)}.tk.a .sb{background:#c4d3c1}
+.tk.b{background:#f3dcd6;color:#4a1f1a;transform:rotate(-1.5deg)}.tk.b .sb{background:#ebc8bf}
+.tk .done{display:inline-block;font-size:11px;border:1.5px solid currentColor;border-radius:3px;padding:0 6px;margin-left:6px;opacity:.7}
+#loot{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end;min-height:20px;margin-top:10px}
+.lt{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-20px) rotate(0)}}
+.lt.ticket{width:112px;padding:8px 10px;background:#d9e3d6;color:#1e3428;font-size:11px;transform:rotate(-6deg)}
+.lt.ticket b{display:block;font-size:20px}
+.lt.box{width:96px;height:78px;background:#fbeee9;color:#b5382d;display:grid;place-items:center;text-align:center;font-size:11px;transform:rotate(4deg);border-top:10px solid #e9a99f}
+.lt.cat{width:104px;height:104px;background:#e9c84c;transform:rotate(-3deg);padding:6px}
+.foot{text-align:center;font-size:11px;color:#8f8474;margin-top:30px;line-height:1.8}
+
+/* 舞台 */
+#stage{display:none}
+.stage{position:relative;border-radius:8px;min-height:72vh;padding:22px 18px 90px;overflow:hidden;transition:background .8s}
+.stage.bus{background:linear-gradient(#1a2230,#10151e)}
+.stage.bus::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#d8e2c8;box-shadow:0 0 18px 6px rgba(216,226,200,.35);animation:flick 4s infinite}
+@keyframes flick{0%,100%{opacity:.9}43%{opacity:.9}44%{opacity:.2}46%{opacity:.8}47%{opacity:.1}49%{opacity:.9}}
+.stage.dark{background:#07090c}
+.stage.black{background:#000}
+.stage.phone{background:#e9e6df;color:#222}
+.stage.grave{background:linear-gradient(#5b6168,#2c3035 60%,#1d2023)}
+.stage.lock{background:linear-gradient(160deg,#2d3440,#151a21);color:#eef}
+#log p{margin:0 0 14px;line-height:1.95;font-size:15.5px;animation:fade .5s ease both}
+#log p.say{color:#fff;font-weight:600}
+.stage.phone #log p{color:#333}
+.stage.black #log p{text-align:center;color:#e8e2d6;font-size:16px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.ch{display:grid;gap:8px;margin:6px 0 16px;animation:fade .4s ease both}
+.ch button{border:1.5px solid rgba(233,200,76,.75);background:rgba(0,0,0,.25);border-radius:6px;padding:10px 12px;text-align:left;cursor:pointer;color:#f3ecdf}
+.stage.phone .ch button{background:#fff;color:#1f3c8a;border-color:#9fb0d8}
+.ch button:active{transform:scale(.98)}
+.tap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;color:#a79c8c;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translateY(4px)}}
+#timer{position:absolute;right:14px;top:12px;font-size:22px;color:#8aa;display:none;letter-spacing:.05em}
+#wake{display:none;margin:8px 0 16px;border:1px solid #556;background:none;color:#99a;border-radius:4px;padding:6px 12px;cursor:pointer}
+.float{color:#7c8594!important;font-size:14px!important;font-style:italic}
+
+/* 手機 */
+.ph-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#555;border-bottom:1px solid #d5d0c6;padding-bottom:8px;margin:-6px 0 12px}
+.ph-head b{font-size:15px;color:#222}
+.night{text-align:center;font-size:11px;color:#888;margin:14px 0 8px;letter-spacing:.1em}
+.bub{max-width:78%;padding:8px 12px;border-radius:16px;margin:4px 0;font-size:15px;line-height:1.55;animation:fade .35s ease both;word-break:break-word}
+.bub.him{background:#fff;color:#222;border-bottom-left-radius:4px}
+.bub.me{background:#3d7cf0;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub.sora{background:#fff;color:#222;border-bottom-left-radius:4px}
+.bub.gray{background:#dcd8d0;color:#777;font-size:12px;margin-left:auto}
+.st{font-size:10.5px;color:#999;text-align:right;margin:-2px 2px 6px}
+.yr{text-align:center;margin:18px 0 10px;font-size:11px;color:#888;letter-spacing:.15em}
+.call{text-align:center;font-size:12px;color:#666;margin:10px 0}
+.call span{display:inline-block;background:#dcd8d0;border-radius:12px;padding:3px 12px}
+.pic{background:#cdd6cf;color:#556;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}
+.fold{cursor:pointer;background:#fff;border:1.5px dashed #b5382d;color:#b5382d;text-align:center}
+.inp{display:flex;gap:6px;margin-top:10px}
+.inp input{flex:1;min-width:0;border:1px solid #c9c4ba;border-radius:18px;padding:8px 12px;font:inherit;font-size:15px}
+.inp button{border:0;background:#3d7cf0;color:#fff;border-radius:18px;padding:0 14px;cursor:pointer}
+.nameset{display:flex;gap:6px;margin:6px 0 14px}
+.nameset input{flex:1;min-width:0;border:1px solid #c9c4ba;border-radius:6px;padding:8px 10px;font:inherit}
+.nameset button{border:0;background:#2c2824;color:#fff;border-radius:6px;padding:0 14px;cursor:pointer}
+.notif{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13.5px;animation:fade .5s ease both;color:#eef}
+.notif small{display:block;font-size:11px;opacity:.7}
+.stage.phone .notif{background:#fff;color:#222;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.clock{text-align:center;font-size:60px;font-weight:200;margin:16px 0 0;letter-spacing:.02em}
+.date{text-align:center;font-size:14px;opacity:.8;margin-bottom:22px}
+
+/* 收據特寫 */
+.rc{width:92%;margin:4px auto 20px;padding:20px 14px 16px;background:#fffdf8;color:#2c2824;transform:rotate(-1.5deg);position:relative;overflow:hidden;animation:fade .6s ease both}
+.rc h5{margin:0 0 8px;text-align:center;font-size:18px}
+.rc div{font-size:15px;line-height:1.7;color:#1f3c8a}
+.rc .x{text-decoration:line-through;color:#7d86a3}
+.rc .hide{filter:blur(4px);opacity:.5}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 0 38%,rgba(40,30,20,.32) 40% 62%,transparent 64%),linear-gradient(transparent 0 55%,rgba(0,0,0,.18) 56% 57%,transparent 58%)}
+
+/* 結尾 */
+.cta{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px;animation:fade .6s ease both}
+.cta a{display:block;width:84%;text-align:center;padding:11px;border-radius:6px;background:#e9c84c;color:#2c2824;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.cta a.duck{background:#f3dcd6;color:#4a1f1a}
+.cta a.off{background:#4a423a;color:#8f8474;pointer-events:none}
+.cta button{margin-top:6px;background:none;border:1px solid #6b5e50;color:#b9ae9e;border-radius:4px;padding:6px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><span class="mono">SERAN · 세란시</span><span class="mono">BYEON WON-SIK</span></div>
+
+  <!-- 入口 -->
+  <div id="desk">
+    <div style="text-align:center;font-size:10px;letter-spacing:.3em;color:#a79c8c" class="mono">BYEON WON-SIK · 변원식</div>
+    <h1 class="hand">素拉的東西</h1>
+    <div class="sub">桌上有兩張票根。</div>
+
+    <button class="tk a" id="goA"><div class="mn"><div class="tg mono">NIGHT BUS N7</div><b>五十一分鐘</b><div class="tm mono">02:00　第六街 → 東港車庫<span class="done" id="doneA" hidden>已搭</span></div></div><div class="sb mono">ADMIT ONE</div></button>
+    <button class="tk b" id="goB"><div class="mn"><div class="tg mono">草莓蛋糕 ×1</div><b>她傳給妳的最後一則</b><div class="tm mono">12/21　城東公墓<span class="done" id="doneB" hidden>已讀</span></div></div><div class="sb mono">HAPPY B-DAY</div></button>
+
+    <div id="loot"></div>
+    <div class="foot">兩張都看過，桌上會多一樣東西。<br>進度存在你這台裝置的瀏覽器裡，換裝置或清除瀏覽資料會重新開始。<br>本頁內容為全年齡。HeartBeat、鴨答鴨答上的角色卡為成人向，僅限 18 歲以上，所有角色皆為成年人。</div>
+  </div>
+
+  <!-- 舞台 -->
+  <div id="stage">
+    <div class="stage" id="st"><div id="timer" class="mono">00:00</div><div id="log"></div><div class="tap" id="tap" hidden>▾ 點一下</div></div>
+  </div>
+</div>
+
+<script>
+/* ============== 連結（上架後填網址；留空按鈕會是灰的） ============== */
+var LINK_HB = "";
+var LINK_DUCK = "";
+
+/* ============== 存檔 ============== */
+function get(k,d){try{var v=localStorage.getItem("yz_"+k);return v===null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem("yz_"+k,v)}catch(e){}}
+
+/* ============== 小工具 ============== */
+var $=function(id){return document.getElementById(id)};
+var st=$("st"), log=$("log"), tap=$("tap");
+var waiting=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function add(html){var d=document.createElement("div");d.innerHTML=html;var n=d.firstElementChild;if(!n){log.appendChild(d);return d}var last;while(d.firstChild){last=d.firstChild;log.appendChild(last)}(last.nodeType===1?last:n).scrollIntoView({behavior:"smooth",block:"end"});return n}
+function wait(){return new Promise(function(r){tap.hidden=false;waiting=function(){tap.hidden=true;waiting=null;r()}})}
+st.addEventListener("click",function(e){if(waiting&&!e.target.closest("button,input"))waiting()});
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function scene(c){st.className="stage "+c}
+function clear(){log.innerHTML=""}
+function name(k,def){return get(k,"")||def}
+
+/* 一個節點陣列依序跑完 */
+async function run(nodes){for(var i=0;i<nodes.length;i++){await step(nodes[i])}}
+async function step(n){
+  if(typeof n==="string"){add("<p>"+n+"</p>");return wait()}
+  switch(n.k){
+    case "scene": scene(n.c); if(n.clear!==false) clear(); return;
+    case "say": add('<p class="say">'+n.h+'</p>'); return wait();
+    case "pn": add("<p>"+n.h+"</p>"); return sleep(n.ms||500);
+    case "ch": return choose(n.o);
+    case "him": await sleep(n.ms||900); add('<div class="bub him">'+n.h+'</div>'); return;
+    case "me": add('<div class="bub me">'+n.h+'</div><div class="st">已送達</div>'); return sleep(400);
+    case "sms": return smsChoose(n.o);
+    case "night": add('<div class="night mono">'+n.h+'</div>'); return sleep(300);
+    case "html": add(n.h); return sleep(n.ms||0);
+    case "wait": return wait();
+    case "fn": return n.f();
+  }
+}
+function choose(opts){return new Promise(function(r){
+  var box=add('<div class="ch"></div>');
+  opts.forEach(function(o){var b=document.createElement("button");b.textContent="▸ "+o.l;b.onclick=async function(){box.remove();await run(o.r||[]);r()};box.appendChild(b)});
+  box.scrollIntoView({behavior:"smooth",block:"end"});
+})}
+function smsChoose(opts){return new Promise(function(r){
+  var box=add('<div class="ch"></div>');
+  opts.forEach(function(o){var b=document.createElement("button");b.textContent=o.l;b.onclick=async function(){box.remove();await step({k:"me",h:esc(o.l)});await run(o.r||[]);r()};box.appendChild(b)});
+  box.scrollIntoView({behavior:"smooth",block:"end"});
+})}
+function nameInput(key,ph,def,label){return new Promise(function(r){
+  var box=add('<div><div style="font-size:12px;color:#777;margin-bottom:4px">'+label+'</div><div class="nameset"><input maxlength="12" placeholder="'+ph+'" value="'+esc(get(key,""))+'"><button>好</button></div></div>');
+  var inp=box.querySelector("input");
+  box.querySelector("button").onclick=function(){set(key,inp.value.trim()||def);box.remove();r()};
+})}
+function ending(route,label){
+  var hb=LINK_HB?'<a href="'+LINK_HB+'" target="_blank" rel="noopener">在 HeartBeat '+label+'</a>':'<a class="off">在 HeartBeat '+label+'</a>';
+  var dk=LINK_DUCK?'<a class="duck" href="'+LINK_DUCK+'" target="_blank" rel="noopener">在鴨答鴨答'+label+'</a>':'<a class="duck off">在鴨答鴨答'+label+'</a>';
+  set("done"+route,"1");
+  add('<div class="cta">'+hb+dk+'<button id="back">回到桌上</button></div>');
+  $("back").onclick=showDesk;
+}
+
+/* ============== 路線 A｜五十一分鐘 ============== */
+var A=[
+  {k:"scene",c:"bus"},
+  "凌晨兩點，第六街。",
+  "妳在站牌底下等了二十分鐘，等到的是地面層的夜班車。車頂那排燈管壞了一半，剩下幾根在頭頂閃，暖氣出風口吹出一股燒焦灰塵的味道。",
+  "車上連司機七個人。兩個下大夜的工人歪在前排睡，一個老太太抱著摺得方方正正的毯子。最後一排靠窗坐著一個男人，喀什米爾毛衣，袖口起了毛球，右手腕套著一條洗到快變粉紅的紅髮圈。",
+  {k:"pn",h:"只剩他旁邊一個空位。"},
+  {k:"ch",o:[
+    {l:"坐下",r:["他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]},
+    {l:"站著就好",r:["車子在路口急煞，妳整個人往後一倒，剛好跌坐進那個位子。他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]}
+  ]},
+  {k:"scene",c:"bus"},
+  "第十一街。",
+  "窗外滑過一棟灰白色的建築，沒有招牌，門口的路燈白得刺眼。人從門口一路排到街角，有人坐摺疊椅，有人裹著睡袋，有人抱著保溫瓶站在風裡。",
+  {k:"pn",h:"抱毯子的老太太在這一站下車，走到隊伍最後面站好。旁邊的男人一直看著，看到車子轉彎，街景被切斷。",ms:900},
+  {k:"ch",o:[
+    {l:"那是什麼地方",r:[{k:"say",h:"「排隊的地方。」"},"他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]},
+    {l:"不問",r:["他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]}
+  ]},
+  {k:"scene",c:"dark"},
+  "他睡著了。",
+  "頭先是靠著窗，車子過了一個接縫，一顛，慢慢歪到妳肩上。很沉。他身上有一股木質調的香水味，底下混著一點便宜的檸檬洗髮精。",
+  {k:"fn",f:sleepTimer},
+  {k:"scene",c:"bus"},
+  "終點站，東港車庫。急煞，整車往前一栽。",
+  "他醒了，先感覺到臉頰底下的布料，愣了兩秒，坐直，第一件事是低頭看錶。他又看了一次。",
+  {k:"say",h:"「先生，終點站了。」"},
+  "司機的口氣已經不耐煩。",
+  {k:"say",h:"「抱歉。」"},
+  "他的聲音有點啞。他從襯衫口袋拿出一本皮面筆記本，撕下一頁，寫了一串號碼遞給妳。遞紙的那隻手，無名指上的婚戒磨出一圈霧面。",
+  {k:"say",h:"「外套送洗，帳單傳給我。」"},
+  "他走到前門，踩上踏板，停住，回頭看了妳一眼。",
+  {k:"say",h:"「我每天都搭這班。」"},
+  {k:"say",h:"「明天也是。」"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:function(){return nameInput("hisname","例如：公車先生","公車上的人","妳手機裡，這串號碼要存成什麼？")}},
+  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("hisname","公車上的人"))+'</b><span class="mono">SMS</span></div>')}},
+  {k:"night",h:"第一晚　23:40"},
+  {k:"sms",o:[
+    {l:"送洗好了，三百二。",r:[{k:"him",h:"收到。"},{k:"him",h:"轉了。四百。多的算利息。"}]},
+    {l:"不用了，外套本來就要洗。",r:[{k:"him",h:"要。"},{k:"him",h:"不收的話我會一直記著。"}]},
+    {l:"你昨天睡了五十一分鐘。",r:[{k:"him",h:"知道。"},{k:"him",h:"帳單。"}]}
+  ]},
+  {k:"night",h:"第二晚　01:52"},
+  {k:"him",h:"今天第六街有人吐。",ms:600},
+  {k:"him",h:"坐後面。"},
+  {k:"sms",o:[
+    {l:"你在車上？",r:[{k:"him",h:"嗯。最後一排。"}]},
+    {l:"今天沒睡著？",r:[{k:"him",h:"十二分鐘。"},{k:"him",h:"不錯了。"}]},
+    {l:"謝謝提醒。",r:[{k:"him",h:"行。"}]}
+  ]},
+  {k:"night",h:"第三晚　00:15"},
+  {k:"him",h:'<div class="pic">［照片］陽台一盆檸檬樹，葉子稀稀的。一根歪掉的枝條，用一條紅髮圈綁在支架上。</div>',ms:700},
+  {k:"sms",o:[
+    {l:"這是什麼？",r:[{k:"him",h:"檸檬樹。還沒開花。"},{k:"him",h:"傳錯人。"}]},
+    {l:"它好像快死了。",r:[{k:"him",h:"沒有。"},{k:"him",h:"去年冬天比較像。"}]},
+    {l:"（不回）",r:[{k:"html",h:'<div class="night mono">十分鐘後</div>'},{k:"him",h:"傳錯人。"}]}
+  ]},
+  {k:"sms",o:[{l:"你今天也在車上嗎",r:[{k:"him",h:"第六街。兩點。"}]}]},
+  {k:"wait"},
+  {k:"scene",c:"bus"},
+  "第三個晚上，妳在第六街上車。他已經坐在最後一排，旁邊的位子空著。",
+  "這次他沒睡。一路看著窗外，經過第十一街的時候，他看得特別久。",
+  "終點站。他起身，筆記本從口袋掉下來，攤開在妳腳邊。一張摺過很多次的藥局收據滑了出來，背面是手寫的字，女孩子的字，圓圓的，有點歪。",
+  {k:"html",h:'<div class="rc paper hand"><h5>病好了要做的事</h5><div class="x">1. 浴室那塊裂掉的磁磚，你自己換，不准叫人</div><div class="hide">2. ＿＿＿＿＿＿＿＿＿＿</div><div class="x">3. 搭一次地面層的夜班公車，從頭坐到尾</div><div class="hide">4. ＿＿＿＿＿＿＿＿＿＿＿＿＿</div><div class="hide">5. ＿＿＿＿＿＿＿＿</div><div class="hide">⋯</div><div>10. 睡一次超過八小時</div><div class="hide">11. ＿＿＿＿＿＿＿＿＿＿</div></div>',ms:300},
+  {k:"wait"},
+  "妳還沒看清楚，他已經彎腰把收據抽回去，摺好，壓回筆記本裡。筆記本裡還夾著一張蛋糕店的取貨單，日期寫著 12/21。他把筆記本闔上。",
+  {k:"say",h:"「謝了。」"},
+  "他下車，站在站牌底下，手插在口袋裡，沒有走。",
+  {k:"scene",c:"black"},
+  "他這一年，沒有一個晚上睡超過四個小時。",
+  "那天，在妳旁邊，他睡了五十一分鐘。",
+  {k:"pn",h:"故事從這裡開始。",ms:400},
+  {k:"fn",f:function(){ending("A","搭這班車")}}
+];
+
+function sleepTimer(){return new Promise(function(r){
+  var t=$("timer"),s=0,wakes=0,lines=["前排的工人下車了。","妳的外套肩頭濕了一小塊。","司機看了後照鏡一眼，沒說什麼。","他的呼吸很慢。"],li=0;
+  t.style.display="block";t.textContent="00:00";
+  var btn=add('<button id="wake">叫醒他</button>');btn.style.display="inline-block";
+  btn.onclick=function(e){e.stopPropagation();wakes++;add('<p class="float">'+(wakes==1?"妳動了一下肩膀。他沒醒，眉頭皺了一下，又沉下去。":"他還是沒醒。妳把手放回膝蓋上。")+'</p>');if(wakes>=2)btn.remove()};
+  var iv=setInterval(function(){
+    s+= s<30 ? 1 : 90;               /* 前三十秒一秒一秒跑，之後快轉 */
+    if(s>=3060){s=3060}
+    var m=Math.floor(s/60),ss=s%60;t.textContent=(m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;
+    if(s>20&&li<lines.length&&s>=[12,26,900,2000][li]){add('<p class="float">'+lines[li]+'</p>');li++}
+    if(s>=3060){clearInterval(iv);if(btn.parentNode)btn.remove();setTimeout(function(){t.style.display="none";r()},1400)}
+  },1000);
+})}
+
+/* ============== 路線 B｜她傳給妳的最後一則 ============== */
+function S(h){return {k:"html",h:'<div class="bub sora">'+h+'</div>'}}
+function Rp(){return {k:"html",h:'<div class="bub gray">妳已回覆</div>'}}
+function Y(h){return {k:"html",h:'<div class="yr mono">──── '+h+' ────</div>'}}
+var B=[
+  {k:"scene",c:"lock"},
+  {k:"html",h:'<div class="clock">08:00</div><div class="date">12月21日　星期一</div>'},
+  {k:"html",h:'<div class="notif"><small>行事曆</small>소라 生日 🎂</div>',ms:900},
+  {k:"html",h:'<div class="notif"><small>麵包店</small>您預訂的草莓蛋糕 6 吋，今天下午 3:00 可取件。</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:function(){return nameInput("soraname","素拉","素拉","她在妳手機裡叫什麼？")}},
+  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("soraname","素拉"))+'</b><span style="font-size:11px">已送達・沒有已讀</span></div>')}},
+  {k:"fn",f:mine},
+  {k:"html",h:'<div class="night">往上滑，是她還在的時候。</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("soraname","素拉"))+'</b><span class="mono">↑</span></div>')}},
+  Y("她 22 歲"),
+  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］二手市場，一件綠色大衣。她穿著在攤位前轉圈，價格牌還掛在袖子上。</div></div>'},
+  S("三百八"),S("綠的"),S("我是不是瘋了"),Rp(),
+  {k:"wait"},
+  Y("她 23 歲"),
+  S("我今天潑了一台跑車"),S("天藍色"),S("車主在罵我 長得滿好看的 可惜是個大少爺"),Rp(),
+  S("他派律師來學校耶"),S("我叫律師帶一張清洗費帳單回去 哈哈哈哈哈哈"),Rp(),
+  {k:"wait"},
+  S("今天晚上來我家吃飯"),S("他也在"),S("妳不准審他"),Rp(),S("……妳已經在審了 我看到妳在打字"),
+  {k:"wait"},
+  Y("她 24 歲"),
+  S("我結婚了"),S("區公所 穿那件綠的"),S("不准罵"),Rp(),
+  {k:"wait"},
+  Y("她 26 歲"),
+  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］冰箱門上貼著一張醜貓，表情很欠揍。</div></div>'},
+  S("吵架了 這是道歉"),S("他把水龍頭修壞了 我要笑一年"),Rp(),
+  {k:"wait"},
+  Y("她 27 歲"),
+  S("他家的人每次吃飯都在看我肚子"),S("我笑著回嘴 回家就睡不著"),S("不准跟大少爺講"),Rp(),
+  {k:"wait"},
+  Y("她 29 歲"),
+  S("我背痛好幾個月了"),S("不要跟他說 他一定會把我拖去他家的醫院"),S("我又不是他們家買來的"),Rp(),
+  {k:"wait"},
+  {k:"html",h:'<div class="call"><span>📞 語音通話　23:14</span></div>'},
+  {k:"wait"},
+  S("頭髮我自己剃了"),
+  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］毛線帽，只拍到額頭和一隻比 YA 的手。</div></div>'},
+  S("好看吧"),Rp(),
+  {k:"wait"},
+  S("大少爺這個人 要是我先走 他一定會把日子過成一張工作表"),S("我在寫一張清單"),
+  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］病床的白床單上，一張藥局收據，只拍到一角，字看不清楚。</div></div>'},
+  S("我要讓他忙到沒空難過"),Rp(),
+  {k:"wait"},
+  Y("她 30 歲"),
+  {k:"fn",f:lastOne},
+  {k:"wait"},
+  {k:"scene",c:"lock"},
+  {k:"html",h:'<div class="clock">15:30</div><div class="date">12月21日　星期一</div>'},
+  {k:"html",h:'<div class="notif"><small>麵包店</small>您的草莓蛋糕已完成，請於今日取件。</div>',ms:600},
+  {k:"wait"},
+  {k:"scene",c:"grave"},
+  "城東公墓的山坡上沒有太陽，雲壓得很低。妳提著蛋糕盒往上爬，碎石在鞋底下響。",
+  "第三排最邊邊，碑很小，刻著一顆歪掉的檸檬。",
+  "碑前跪著一個人。",
+  "舊毛衣，膝蓋陷在泥裡，手上拿著一把小鏟子在挖凍硬的土。他身邊擺著一盆快死掉的檸檬樹苗。",
+  "他的毛衣口袋露出一角票根，上面印著 N7。",
+  {k:"scene",c:"black"},
+  "十四個月前，妳在她的葬禮上當著所有人罵他。",
+  "今天是她的生日。",
+  {k:"pn",h:"故事從這裡開始。",ms:400},
+  {k:"fn",f:function(){ending("B","走上去")}}
+];
+
+/* 妳傳給她的（最底下）＋自己打字 */
+function mine(){
+  var base=[["10/23",'<div class="pic">［照片］靈堂外面的花圈，糊掉了。</div>'],["10/23","我今天罵他了"],["12/21","生日快樂"],["2/14","麵店阿姨叫我回去吃麵 我沒去"],["6/03","我昨天喝醉了"],["10/21","一年了"],["10/21","妳到底在想什麼"]];
+  var extra=[];try{extra=JSON.parse(get("mine","[]"))}catch(e){}
+  base.forEach(function(m){add('<div class="night mono" style="margin:6px 0 2px">'+m[0]+'</div>');add('<div class="bub me">'+m[1]+'</div><div class="st">已送達</div>')});
+  extra.forEach(function(m){add('<div class="bub me">'+esc(m)+'</div><div class="st">已送達</div>')});
+  var box=add('<div class="inp"><input maxlength="80" placeholder="傳給她"><button>送出</button></div>');
+  var inp=box.querySelector("input");
+  function send(){var v=inp.value.trim();if(!v)return;inp.value="";extra.push(v);set("mine",JSON.stringify(extra.slice(-30)));var n=document.createElement("div");n.innerHTML='<div class="bub me">'+esc(v)+'</div><div class="st">已送達</div>';while(n.firstChild)log.insertBefore(n.firstChild,box)}
+  box.querySelector("button").onclick=function(e){e.stopPropagation();send()};
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")send()});
+}
+function lastOne(){return new Promise(function(r){
+  var f=add('<div class="bub sora fold">（摺起來的訊息）點開</div>');
+  f.onclick=function(e){e.stopPropagation();f.classList.remove("fold");f.textContent="今年生日，妳帶蛋糕來。草莓的。不准帶別的。";setTimeout(function(){add('<div class="st" style="text-align:left">已讀。妳沒有回。</div>');r()},900)};
+})}
+
+/* ============== 桌面 ============== */
+function showDesk(){
+  $("stage").style.display="none";$("desk").style.display="block";
+  var a=get("doneA",""),b=get("doneB","");
+  $("doneA").hidden=!a;$("doneB").hidden=!b;
+  var L=$("loot");L.innerHTML="";
+  if(a)L.insertAdjacentHTML("beforeend",'<div class="lt ticket mono paper">N7 NIGHT BUS<b>51:00</b>第六街 → 東港</div>');
+  if(b)L.insertAdjacentHTML("beforeend",'<div class="lt box paper">草莓蛋糕<br>6 吋</div>');
+  if(a&&b)L.insertAdjacentHTML("beforeend",'<div class="lt cat paper"><svg viewBox="0 0 100 100" width="92" height="92"><g fill="none" stroke="#3a3020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 74 Q18 44 30 34 L26 14 L42 28 Q52 24 60 28 L74 12 L72 36 Q84 48 78 74 Q50 86 22 74Z"/><path d="M36 50 l8 3 M68 48 l-9 4"/><circle cx="40" cy="56" r="1.6" fill="#3a3020"/><circle cx="62" cy="55" r="1.6" fill="#3a3020"/><path d="M48 64 q3 3 6 0 M51 64 v4 q-5 5 -9 1 M51 68 q5 5 9 0"/><path d="M30 62 l-14 -2 M30 66 l-13 4 M72 62 l14 -3 M72 66 l13 3"/></g></svg></div>');
+  window.scrollTo(0,0);
+}
+function start(route){
+  $("desk").style.display="none";$("stage").style.display="block";$("timer").style.display="none";clear();window.scrollTo(0,0);
+  run(route==="A"?A:B);
+}
+$("goA").onclick=function(){start("A")};
+$("goB").onclick=function(){start("B")};
+showDesk();
+</script>
+</body>
+</html>
