@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>卞元植｜素拉的東西</title>
-<meta name="claude:search" content="一個兩條路線的互動小說網頁。從桌上的兩張票根選一條：搭凌晨的夜班公車、收到陌生人的簡訊，或翻一支手機裡多年的聊天紀錄。深色桌面、紙張與手機介面，點一下推進劇情，玩完會在桌上收集小物。">
+<meta name="claude:search" content="一個兩條路線的互動小說網頁，可切換中文、韓文、日文、英文。從桌上的兩張票根選一條：搭凌晨的夜班公車、收到陌生人的簡訊，或翻一支手機裡多年的聊天紀錄。深色桌面、紙張與手機介面，點一下推進劇情，玩完會在桌上收集小物。">
 <style>
 html,body{margin:0}
 body{min-height:100vh;background:#1b1714 radial-gradient(120% 70% at 50% 0%,#3a312a 0%,#231e1a 55%,#161210 100%) fixed;color:#e9e2d6;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:hidden}
@@ -16,6 +16,13 @@ button{font:inherit;color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:18px}
 .top a{color:#e9c84c;text-decoration:none;border:1.5px solid #e9c84c;border-radius:4px;padding:4px 10px}
 .top span{color:#a79c8c;letter-spacing:2px}
+#langs{display:flex;gap:4px}
+#langs button{background:none;border:1px solid #5d5246;color:#a79c8c;border-radius:3px;padding:3px 8px;font-size:12px;cursor:pointer;letter-spacing:0}
+#langs button.on{border-color:#e9c84c;color:#e9c84c}
+html[lang=ko] .hand{font-family:"Nanum Myeongjo","AppleMyungjo","Batang",serif}
+html[lang=ja] .hand{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+html[lang=en] .hand{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+html[lang=en] .tk .sb,html[lang=en] .tk .tg{letter-spacing:.12em}
 .paper{background:#f6f1e6;color:#2c2824;box-shadow:0 10px 22px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);position:relative}
 .tape{position:absolute;width:64px;height:20px;background:rgba(233,226,200,.62);top:-9px;left:50%;margin-left:-32px;transform:rotate(-4deg)}
 
@@ -112,19 +119,19 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <div class="page">
-  <div class="top"><span class="mono">SERAN · 세란시</span><span class="mono">BYEON WON-SIK</span></div>
+  <div class="top"><span class="mono">SERAN · 세란시</span><div id="langs"><button data-l="zh">中</button><button data-l="ko">한</button><button data-l="ja">日</button><button data-l="en">EN</button></div></div>
 
   <!-- 入口 -->
   <div id="desk">
     <div style="text-align:center;font-size:10px;letter-spacing:.3em;color:#a79c8c" class="mono">BYEON WON-SIK · 변원식</div>
-    <h1 class="hand">素拉的東西</h1>
-    <div class="sub">桌上有兩張票根。</div>
+    <h1 class="hand" id="t_h1">素拉的東西</h1>
+    <div class="sub" id="t_sub">桌上有兩張票根。</div>
 
-    <button class="tk a" id="goA"><div class="mn"><div class="tg mono">NIGHT BUS N7</div><b>五十一分鐘</b><div class="tm mono">02:00　第六街 → 東港車庫<span class="done" id="doneA" hidden>已搭</span></div></div><div class="sb mono">ADMIT ONE</div></button>
-    <button class="tk b" id="goB"><div class="mn"><div class="tg mono">草莓蛋糕 ×1</div><b>她傳給妳的最後一則</b><div class="tm mono">12/21　城東公墓<span class="done" id="doneB" hidden>已讀</span></div></div><div class="sb mono">HAPPY B-DAY</div></button>
+    <button class="tk a" id="goA"><div class="mn"><div class="tg mono" id="t_aTag">NIGHT BUS N7</div><b id="t_aTitle">五十一分鐘</b><div class="tm mono" id="t_aTime">02:00　第六街 → 東港車庫<span class="done" id="doneA" hidden>已搭</span></div></div><div class="sb mono">ADMIT ONE</div></button>
+    <button class="tk b" id="goB"><div class="mn"><div class="tg mono" id="t_bTag">草莓蛋糕 ×1</div><b id="t_bTitle">她傳給妳的最後一則</b><div class="tm mono" id="t_bTime">12/21　城東公墓<span class="done" id="doneB" hidden>已讀</span></div></div><div class="sb mono">HAPPY B-DAY</div></button>
 
     <div id="loot"></div>
-    <div class="foot">兩張都看過，桌上會多一樣東西。<br>進度存在你這台裝置的瀏覽器裡，換裝置或清除瀏覽資料會重新開始。<br>本頁內容為全年齡。HeartBeat、鴨答鴨答上的角色卡為成人向，僅限 18 歲以上，所有角色皆為成年人。</div>
+    <div class="foot" id="t_foot">兩張都看過，桌上會多一樣東西。<br>進度存在你這台裝置的瀏覽器裡，換裝置或清除瀏覽資料會重新開始。<br>本頁內容為全年齡。HeartBeat、鴨答鴨答上的角色卡為成人向，僅限 18 歲以上，所有角色皆為成年人。</div>
   </div>
 
   <!-- 舞台 -->
@@ -145,7 +152,7 @@ function set(k,v){try{localStorage.setItem("yz_"+k,v)}catch(e){}}
 /* ============== 小工具 ============== */
 var $=function(id){return document.getElementById(id)};
 var st=$("st"), log=$("log"), tap=$("tap");
-var waiting=null;
+var waiting=null, LANG="zh", U=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function add(html){var d=document.createElement("div");d.innerHTML=html;var n=d.firstElementChild;if(!n){log.appendChild(d);return d}var last;while(d.firstChild){last=d.firstChild;log.appendChild(last)}(last.nodeType===1?last:n).scrollIntoView({behavior:"smooth",block:"end"});return n}
 function wait(){return new Promise(function(r){tap.hidden=false;waiting=function(){tap.hidden=true;waiting=null;r()}})}
@@ -155,7 +162,6 @@ function scene(c){st.className="stage "+c}
 function clear(){log.innerHTML=""}
 function name(k,def){return get(k,"")||def}
 
-/* 一個節點陣列依序跑完 */
 async function run(nodes){for(var i=0;i<nodes.length;i++){await step(nodes[i])}}
 async function step(n){
   if(typeof n==="string"){add("<p>"+n+"</p>");return wait()}
@@ -165,7 +171,7 @@ async function step(n){
     case "pn": add("<p>"+n.h+"</p>"); return sleep(n.ms||500);
     case "ch": return choose(n.o);
     case "him": await sleep(n.ms||900); add('<div class="bub him">'+n.h+'</div>'); return;
-    case "me": add('<div class="bub me">'+n.h+'</div><div class="st">已送達</div>'); return sleep(400);
+    case "me": add('<div class="bub me">'+n.h+'</div><div class="st">'+U.sent+'</div>'); return sleep(400);
     case "sms": return smsChoose(n.o);
     case "night": add('<div class="night mono">'+n.h+'</div>'); return sleep(300);
     case "html": add(n.h); return sleep(n.ms||0);
@@ -184,37 +190,98 @@ function smsChoose(opts){return new Promise(function(r){
   box.scrollIntoView({behavior:"smooth",block:"end"});
 })}
 function nameInput(key,ph,def,label){return new Promise(function(r){
-  var box=add('<div><div style="font-size:12px;color:#777;margin-bottom:4px">'+label+'</div><div class="nameset"><input maxlength="12" placeholder="'+ph+'" value="'+esc(get(key,""))+'"><button>好</button></div></div>');
+  var box=add('<div><div style="font-size:12px;color:#777;margin-bottom:4px">'+label+'</div><div class="nameset"><input maxlength="12" placeholder="'+esc(ph)+'" value="'+esc(get(key,""))+'"><button>'+U.ok+'</button></div></div>');
   var inp=box.querySelector("input");
   box.querySelector("button").onclick=function(){set(key,inp.value.trim()||def);box.remove();r()};
 })}
 function ending(route,label){
-  var hb=LINK_HB?'<a href="'+LINK_HB+'" target="_blank" rel="noopener">在 HeartBeat '+label+'</a>':'<a class="off">在 HeartBeat '+label+'</a>';
-  var dk=LINK_DUCK?'<a class="duck" href="'+LINK_DUCK+'" target="_blank" rel="noopener">在鴨答鴨答'+label+'</a>':'<a class="duck off">在鴨答鴨答'+label+'</a>';
+  var hb=LINK_HB?'<a href="'+LINK_HB+'" target="_blank" rel="noopener">'+U.hb(label)+'</a>':'<a class="off">'+U.hb(label)+'</a>';
+  var dk=LINK_DUCK?'<a class="duck" href="'+LINK_DUCK+'" target="_blank" rel="noopener">'+U.duck(label)+'</a>':'<a class="duck off">'+U.duck(label)+'</a>';
   set("done"+route,"1");
-  add('<div class="cta">'+hb+dk+'<button id="back">回到桌上</button></div>');
+  add('<div class="cta">'+hb+dk+'<button id="back">'+U.back+'</button></div>');
   $("back").onclick=showDesk;
 }
 
-/* ============== 路線 A｜五十一分鐘 ============== */
-var A=[
+/* ============== 劇情用的小零件 ============== */
+function S(h){return {k:"html",h:'<div class="bub sora">'+h+'</div>'}}
+function P(h){return {k:"html",h:'<div class="bub sora"><div class="pic">'+h+'</div></div>'}}
+function Rp(){return {k:"html",h:'<div class="bub gray">'+U.replied+'</div>'}}
+function Y(n){return {k:"html",h:'<div class="yr mono">──── '+U.age(n)+' ────</div>'}}
+function lockScreen(t){add('<div class="clock">'+t+'</div><div class="date">'+U.date+'</div>')}
+function hisName(){return nameInput("hisname",U.hisPh,U.hisDef,U.hisLabel).then(function(){add('<div class="ph-head"><b>'+esc(name("hisname",U.hisDef))+'</b><span class="mono">SMS</span></div>')})}
+function soraName(){return nameInput("soraname",U.soraPh,U.soraDef,U.soraLabel).then(function(){add('<div class="ph-head"><b>'+esc(name("soraname",U.soraDef))+'</b><span style="font-size:11px">'+U.soraHead+'</span></div>')})}
+function soraHead2(){add('<div class="ph-head"><b>'+esc(name("soraname",U.soraDef))+'</b><span class="mono">↑</span></div>')}
+function receipt(){add('<div class="rc paper hand"><h5>'+U.rcTitle+'</h5><div class="x">'+U.rc1+'</div><div class="hide">2. ＿＿＿＿＿＿＿＿＿＿</div><div class="x">'+U.rc3+'</div><div class="hide">4. ＿＿＿＿＿＿＿＿＿＿＿＿＿</div><div class="hide">5. ＿＿＿＿＿＿＿＿</div><div class="hide">⋯</div><div>'+U.rc10+'</div><div class="hide">11. ＿＿＿＿＿＿＿＿＿＿</div></div>');return sleep(300)}
+
+function sleepTimer(){return new Promise(function(r){
+  var t=$("timer"),s=0,wakes=0,lines=U.sleepLines,li=0;
+  t.style.display="block";t.textContent="00:00";
+  var btn=add('<button id="wake">'+U.wake+'</button>');btn.style.display="inline-block";
+  btn.onclick=function(e){e.stopPropagation();wakes++;add('<p class="float">'+(wakes==1?U.wake1:U.wake2)+'</p>');if(wakes>=2)btn.remove()};
+  var iv=setInterval(function(){
+    s+= s<30 ? 1 : 90;               /* 前三十秒一秒一秒跑，之後快轉 */
+    if(s>=3060){s=3060}
+    var m=Math.floor(s/60),ss=s%60;t.textContent=(m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;
+    if(s>20&&li<lines.length&&s>=[12,26,900,2000][li]){add('<p class="float">'+lines[li]+'</p>');li++}
+    if(s>=3060){clearInterval(iv);if(btn.parentNode)btn.remove();setTimeout(function(){t.style.display="none";r()},1400)}
+  },1000);
+})}
+
+/* 妳傳給她的（最底下）＋自己打字 */
+function mine(){
+  var extra=[];try{extra=JSON.parse(get("mine","[]"))}catch(e){}
+  D[LANG].mine.forEach(function(m){add('<div class="night mono" style="margin:6px 0 2px">'+m[0]+'</div>');add('<div class="bub me">'+m[1]+'</div><div class="st">'+U.sent+'</div>')});
+  extra.forEach(function(m){add('<div class="bub me">'+esc(m)+'</div><div class="st">'+U.sent+'</div>')});
+  var box=add('<div class="inp"><input maxlength="80" placeholder="'+U.minePh+'"><button>'+U.mineBtn+'</button></div>');
+  var inp=box.querySelector("input");
+  function send(){var v=inp.value.trim();if(!v)return;inp.value="";extra.push(v);set("mine",JSON.stringify(extra.slice(-30)));var n=document.createElement("div");n.innerHTML='<div class="bub me">'+esc(v)+'</div><div class="st">'+U.sent+'</div>';while(n.firstChild)log.insertBefore(n.firstChild,box)}
+  box.querySelector("button").onclick=function(e){e.stopPropagation();send()};
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")send()});
+}
+function lastOne(){return new Promise(function(r){
+  var f=add('<div class="bub sora fold">'+U.fold+'</div>');
+  f.onclick=function(e){e.stopPropagation();f.classList.remove("fold");f.textContent=U.last;setTimeout(function(){add('<div class="st" style="text-align:left">'+U.lastAfter+'</div>');r()},900)};
+})}
+
+/* ============== 四語文字 ============== */
+var D = {};
+
+/* ---------- 中文 ---------- */
+D.zh = {
+ html:"zh-Hant", title:"卞元植｜素拉的東西",
+ ui:{h1:"素拉的東西",sub:"桌上有兩張票根。",aTag:"NIGHT BUS N7",aTitle:"五十一分鐘",aTime:"02:00　第六街 → 東港車庫",aDone:"已搭",
+  bTag:"草莓蛋糕 ×1",bTitle:"她傳給妳的最後一則",bTime:"12/21　城東公墓",bDone:"已讀",
+  foot:"兩張都看過，桌上會多一樣東西。<br>進度存在你這台裝置的瀏覽器裡，換裝置或清除瀏覽資料會重新開始。<br>本頁內容為全年齡。HeartBeat、鴨答鴨答上的角色卡為成人向，僅限 18 歲以上，所有角色皆為成年人。",
+  tap:"▾ 點一下",back:"回到桌上",ok:"好",sent:"已送達",
+  hb:function(l){return "在 HeartBeat "+l},duck:function(l){return "在鴨答鴨答"+l},
+  loot1:"N7 NIGHT BUS<b>51:00</b>第六街 → 東港",loot2:"草莓蛋糕<br>6 吋",
+  wake:"叫醒他",wake1:"妳動了一下肩膀。他沒醒，眉頭皺了一下，又沉下去。",wake2:"他還是沒醒。妳把手放回膝蓋上。",
+  sleepLines:["前排的工人下車了。","妳的外套肩頭濕了一小塊。","司機看了後照鏡一眼，沒說什麼。","他的呼吸很慢。"],
+  hisLabel:"妳手機裡，這串號碼要存成什麼？",hisPh:"例如：公車先生",hisDef:"公車上的人",
+  soraLabel:"她在妳手機裡叫什麼？",soraPh:"素拉",soraDef:"素拉",soraHead:"已送達・沒有已讀",
+  replied:"妳已回覆",age:function(n){return "她 "+n+" 歲"},
+  minePh:"傳給她",mineBtn:"送出",
+  fold:"（摺起來的訊息）點開",last:"今年生日，妳帶蛋糕來。草莓的。不准帶別的。",lastAfter:"已讀。妳沒有回。",
+  rcTitle:"病好了要做的事",rc1:"1. 浴室那塊裂掉的磁磚，你自己換，不准叫人",rc3:"3. 搭一次地面層的夜班公車，從頭坐到尾",rc10:"10. 睡一次超過八小時",
+  date:"12月21日　星期一"
+ },
+ mine:[["10/23",'<div class="pic">［照片］靈堂外面的花圈，糊掉了。</div>'],["10/23","我今天罵他了"],["12/21","生日快樂"],["2/14","麵店阿姨叫我回去吃麵 我沒去"],["6/03","我昨天喝醉了"],["10/21","一年了"],["10/21","妳到底在想什麼"]],
+ A:function(){return [
   {k:"scene",c:"bus"},
   "凌晨兩點，第六街。",
   "妳在站牌底下等了二十分鐘，等到的是地面層的夜班車。車頂那排燈管壞了一半，剩下幾根在頭頂閃，暖氣出風口吹出一股燒焦灰塵的味道。",
   "車上連司機七個人。兩個下大夜的工人歪在前排睡，一個老太太抱著摺得方方正正的毯子。最後一排靠窗坐著一個男人，喀什米爾毛衣，袖口起了毛球，右手腕套著一條洗到快變粉紅的紅髮圈。",
   {k:"pn",h:"只剩他旁邊一個空位。"},
   {k:"ch",o:[
-    {l:"坐下",r:["他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]},
-    {l:"站著就好",r:["車子在路口急煞，妳整個人往後一倒，剛好跌坐進那個位子。他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]}
-  ]},
+   {l:"坐下",r:["他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]},
+   {l:"站著就好",r:["車子在路口急煞，妳整個人往後一倒，剛好跌坐進那個位子。他抬眼看了妳一下，沒說話，往窗邊挪了挪。"]}]},
   {k:"scene",c:"bus"},
   "第十一街。",
   "窗外滑過一棟灰白色的建築，沒有招牌，門口的路燈白得刺眼。人從門口一路排到街角，有人坐摺疊椅，有人裹著睡袋，有人抱著保溫瓶站在風裡。",
   {k:"pn",h:"抱毯子的老太太在這一站下車，走到隊伍最後面站好。旁邊的男人一直看著，看到車子轉彎，街景被切斷。",ms:900},
   {k:"ch",o:[
-    {l:"那是什麼地方",r:[{k:"say",h:"「排隊的地方。」"},"他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]},
-    {l:"不問",r:["他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]}
-  ]},
+   {l:"那是什麼地方",r:[{k:"say",h:"「排隊的地方。」"},"他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]},
+   {l:"不問",r:["他把視線收回來，手伸進口袋，捏了兩下口香糖的鋁箔，沒拿出來。"]}]},
   {k:"scene",c:"dark"},
   "他睡著了。",
   "頭先是靠著窗，車子過了一個接縫，一顛，慢慢歪到妳肩上。很沉。他身上有一股木質調的香水味，底下混著一點便宜的檸檬洗髮精。",
@@ -231,36 +298,32 @@ var A=[
   {k:"say",h:"「我每天都搭這班。」"},
   {k:"say",h:"「明天也是。」"},
   {k:"scene",c:"phone"},
-  {k:"fn",f:function(){return nameInput("hisname","例如：公車先生","公車上的人","妳手機裡，這串號碼要存成什麼？")}},
-  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("hisname","公車上的人"))+'</b><span class="mono">SMS</span></div>')}},
+  {k:"fn",f:hisName},
   {k:"night",h:"第一晚　23:40"},
   {k:"sms",o:[
-    {l:"送洗好了，三百二。",r:[{k:"him",h:"收到。"},{k:"him",h:"轉了。四百。多的算利息。"}]},
-    {l:"不用了，外套本來就要洗。",r:[{k:"him",h:"要。"},{k:"him",h:"不收的話我會一直記著。"}]},
-    {l:"你昨天睡了五十一分鐘。",r:[{k:"him",h:"知道。"},{k:"him",h:"帳單。"}]}
-  ]},
+   {l:"送洗好了，三百二。",r:[{k:"him",h:"收到。"},{k:"him",h:"轉了。四百。多的算利息。"}]},
+   {l:"不用了，外套本來就要洗。",r:[{k:"him",h:"要。"},{k:"him",h:"不收的話我會一直記著。"}]},
+   {l:"你昨天睡了五十一分鐘。",r:[{k:"him",h:"知道。"},{k:"him",h:"帳單。"}]}]},
   {k:"night",h:"第二晚　01:52"},
   {k:"him",h:"今天第六街有人吐。",ms:600},
   {k:"him",h:"坐後面。"},
   {k:"sms",o:[
-    {l:"你在車上？",r:[{k:"him",h:"嗯。最後一排。"}]},
-    {l:"今天沒睡著？",r:[{k:"him",h:"十二分鐘。"},{k:"him",h:"不錯了。"}]},
-    {l:"謝謝提醒。",r:[{k:"him",h:"行。"}]}
-  ]},
+   {l:"你在車上？",r:[{k:"him",h:"嗯。最後一排。"}]},
+   {l:"今天沒睡著？",r:[{k:"him",h:"十二分鐘。"},{k:"him",h:"不錯了。"}]},
+   {l:"謝謝提醒。",r:[{k:"him",h:"行。"}]}]},
   {k:"night",h:"第三晚　00:15"},
   {k:"him",h:'<div class="pic">［照片］陽台一盆檸檬樹，葉子稀稀的。一根歪掉的枝條，用一條紅髮圈綁在支架上。</div>',ms:700},
   {k:"sms",o:[
-    {l:"這是什麼？",r:[{k:"him",h:"檸檬樹。還沒開花。"},{k:"him",h:"傳錯人。"}]},
-    {l:"它好像快死了。",r:[{k:"him",h:"沒有。"},{k:"him",h:"去年冬天比較像。"}]},
-    {l:"（不回）",r:[{k:"html",h:'<div class="night mono">十分鐘後</div>'},{k:"him",h:"傳錯人。"}]}
-  ]},
+   {l:"這是什麼？",r:[{k:"him",h:"檸檬樹。還沒開花。"},{k:"him",h:"傳錯人。"}]},
+   {l:"它好像快死了。",r:[{k:"him",h:"沒有。"},{k:"him",h:"去年冬天比較像。"}]},
+   {l:"（不回）",r:[{k:"night",h:"十分鐘後"},{k:"him",h:"傳錯人。"}]}]},
   {k:"sms",o:[{l:"你今天也在車上嗎",r:[{k:"him",h:"第六街。兩點。"}]}]},
   {k:"wait"},
   {k:"scene",c:"bus"},
   "第三個晚上，妳在第六街上車。他已經坐在最後一排，旁邊的位子空著。",
   "這次他沒睡。一路看著窗外，經過第十一街的時候，他看得特別久。",
   "終點站。他起身，筆記本從口袋掉下來，攤開在妳腳邊。一張摺過很多次的藥局收據滑了出來，背面是手寫的字，女孩子的字，圓圓的，有點歪。",
-  {k:"html",h:'<div class="rc paper hand"><h5>病好了要做的事</h5><div class="x">1. 浴室那塊裂掉的磁磚，你自己換，不准叫人</div><div class="hide">2. ＿＿＿＿＿＿＿＿＿＿</div><div class="x">3. 搭一次地面層的夜班公車，從頭坐到尾</div><div class="hide">4. ＿＿＿＿＿＿＿＿＿＿＿＿＿</div><div class="hide">5. ＿＿＿＿＿＿＿＿</div><div class="hide">⋯</div><div>10. 睡一次超過八小時</div><div class="hide">11. ＿＿＿＿＿＿＿＿＿＿</div></div>',ms:300},
+  {k:"fn",f:receipt},
   {k:"wait"},
   "妳還沒看清楚，他已經彎腰把收據抽回去，摺好，壓回筆記本裡。筆記本裡還夾著一張蛋糕店的取貨單，日期寫著 12/21。他把筆記本闔上。",
   {k:"say",h:"「謝了。」"},
@@ -270,78 +333,58 @@ var A=[
   "那天，在妳旁邊，他睡了五十一分鐘。",
   {k:"pn",h:"故事從這裡開始。",ms:400},
   {k:"fn",f:function(){ending("A","搭這班車")}}
-];
-
-function sleepTimer(){return new Promise(function(r){
-  var t=$("timer"),s=0,wakes=0,lines=["前排的工人下車了。","妳的外套肩頭濕了一小塊。","司機看了後照鏡一眼，沒說什麼。","他的呼吸很慢。"],li=0;
-  t.style.display="block";t.textContent="00:00";
-  var btn=add('<button id="wake">叫醒他</button>');btn.style.display="inline-block";
-  btn.onclick=function(e){e.stopPropagation();wakes++;add('<p class="float">'+(wakes==1?"妳動了一下肩膀。他沒醒，眉頭皺了一下，又沉下去。":"他還是沒醒。妳把手放回膝蓋上。")+'</p>');if(wakes>=2)btn.remove()};
-  var iv=setInterval(function(){
-    s+= s<30 ? 1 : 90;               /* 前三十秒一秒一秒跑，之後快轉 */
-    if(s>=3060){s=3060}
-    var m=Math.floor(s/60),ss=s%60;t.textContent=(m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;
-    if(s>20&&li<lines.length&&s>=[12,26,900,2000][li]){add('<p class="float">'+lines[li]+'</p>');li++}
-    if(s>=3060){clearInterval(iv);if(btn.parentNode)btn.remove();setTimeout(function(){t.style.display="none";r()},1400)}
-  },1000);
-})}
-
-/* ============== 路線 B｜她傳給妳的最後一則 ============== */
-function S(h){return {k:"html",h:'<div class="bub sora">'+h+'</div>'}}
-function Rp(){return {k:"html",h:'<div class="bub gray">妳已回覆</div>'}}
-function Y(h){return {k:"html",h:'<div class="yr mono">──── '+h+' ────</div>'}}
-var B=[
+ ]},
+ B:function(){return [
   {k:"scene",c:"lock"},
-  {k:"html",h:'<div class="clock">08:00</div><div class="date">12月21日　星期一</div>'},
+  {k:"fn",f:function(){lockScreen("08:00")}},
   {k:"html",h:'<div class="notif"><small>行事曆</small>소라 生日 🎂</div>',ms:900},
   {k:"html",h:'<div class="notif"><small>麵包店</small>您預訂的草莓蛋糕 6 吋，今天下午 3:00 可取件。</div>'},
   {k:"wait"},
   {k:"scene",c:"phone"},
-  {k:"fn",f:function(){return nameInput("soraname","素拉","素拉","她在妳手機裡叫什麼？")}},
-  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("soraname","素拉"))+'</b><span style="font-size:11px">已送達・沒有已讀</span></div>')}},
+  {k:"fn",f:soraName},
   {k:"fn",f:mine},
   {k:"html",h:'<div class="night">往上滑，是她還在的時候。</div>'},
   {k:"wait"},
   {k:"scene",c:"phone"},
-  {k:"fn",f:function(){add('<div class="ph-head"><b>'+esc(name("soraname","素拉"))+'</b><span class="mono">↑</span></div>')}},
-  Y("她 22 歲"),
-  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］二手市場，一件綠色大衣。她穿著在攤位前轉圈，價格牌還掛在袖子上。</div></div>'},
+  {k:"fn",f:soraHead2},
+  Y(22),
+  P("［照片］二手市場，一件綠色大衣。她穿著在攤位前轉圈，價格牌還掛在袖子上。"),
   S("三百八"),S("綠的"),S("我是不是瘋了"),Rp(),
   {k:"wait"},
-  Y("她 23 歲"),
+  Y(23),
   S("我今天潑了一台跑車"),S("天藍色"),S("車主在罵我 長得滿好看的 可惜是個大少爺"),Rp(),
   S("他派律師來學校耶"),S("我叫律師帶一張清洗費帳單回去 哈哈哈哈哈哈"),Rp(),
   {k:"wait"},
   S("今天晚上來我家吃飯"),S("他也在"),S("妳不准審他"),Rp(),S("……妳已經在審了 我看到妳在打字"),
   {k:"wait"},
-  Y("她 24 歲"),
+  Y(24),
   S("我結婚了"),S("區公所 穿那件綠的"),S("不准罵"),Rp(),
   {k:"wait"},
-  Y("她 26 歲"),
-  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］冰箱門上貼著一張醜貓，表情很欠揍。</div></div>'},
+  Y(26),
+  P("［照片］冰箱門上貼著一張醜貓，表情很欠揍。"),
   S("吵架了 這是道歉"),S("他把水龍頭修壞了 我要笑一年"),Rp(),
   {k:"wait"},
-  Y("她 27 歲"),
+  Y(27),
   S("他家的人每次吃飯都在看我肚子"),S("我笑著回嘴 回家就睡不著"),S("不准跟大少爺講"),Rp(),
   {k:"wait"},
-  Y("她 29 歲"),
+  Y(29),
   S("我背痛好幾個月了"),S("不要跟他說 他一定會把我拖去他家的醫院"),S("我又不是他們家買來的"),Rp(),
   {k:"wait"},
   {k:"html",h:'<div class="call"><span>📞 語音通話　23:14</span></div>'},
   {k:"wait"},
   S("頭髮我自己剃了"),
-  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］毛線帽，只拍到額頭和一隻比 YA 的手。</div></div>'},
+  P("［照片］毛線帽，只拍到額頭和一隻比 YA 的手。"),
   S("好看吧"),Rp(),
   {k:"wait"},
   S("大少爺這個人 要是我先走 他一定會把日子過成一張工作表"),S("我在寫一張清單"),
-  {k:"html",h:'<div class="bub sora"><div class="pic">［照片］病床的白床單上，一張藥局收據，只拍到一角，字看不清楚。</div></div>'},
+  P("［照片］病床的白床單上，一張藥局收據，只拍到一角，字看不清楚。"),
   S("我要讓他忙到沒空難過"),Rp(),
   {k:"wait"},
-  Y("她 30 歲"),
+  Y(30),
   {k:"fn",f:lastOne},
   {k:"wait"},
   {k:"scene",c:"lock"},
-  {k:"html",h:'<div class="clock">15:30</div><div class="date">12月21日　星期一</div>'},
+  {k:"fn",f:function(){lockScreen("15:30")}},
   {k:"html",h:'<div class="notif"><small>麵包店</small>您的草莓蛋糕已完成，請於今日取件。</div>',ms:600},
   {k:"wait"},
   {k:"scene",c:"grave"},
@@ -355,24 +398,497 @@ var B=[
   "今天是她的生日。",
   {k:"pn",h:"故事從這裡開始。",ms:400},
   {k:"fn",f:function(){ending("B","走上去")}}
-];
+ ]}
+};
 
-/* 妳傳給她的（最底下）＋自己打字 */
-function mine(){
-  var base=[["10/23",'<div class="pic">［照片］靈堂外面的花圈，糊掉了。</div>'],["10/23","我今天罵他了"],["12/21","生日快樂"],["2/14","麵店阿姨叫我回去吃麵 我沒去"],["6/03","我昨天喝醉了"],["10/21","一年了"],["10/21","妳到底在想什麼"]];
-  var extra=[];try{extra=JSON.parse(get("mine","[]"))}catch(e){}
-  base.forEach(function(m){add('<div class="night mono" style="margin:6px 0 2px">'+m[0]+'</div>');add('<div class="bub me">'+m[1]+'</div><div class="st">已送達</div>')});
-  extra.forEach(function(m){add('<div class="bub me">'+esc(m)+'</div><div class="st">已送達</div>')});
-  var box=add('<div class="inp"><input maxlength="80" placeholder="傳給她"><button>送出</button></div>');
-  var inp=box.querySelector("input");
-  function send(){var v=inp.value.trim();if(!v)return;inp.value="";extra.push(v);set("mine",JSON.stringify(extra.slice(-30)));var n=document.createElement("div");n.innerHTML='<div class="bub me">'+esc(v)+'</div><div class="st">已送達</div>';while(n.firstChild)log.insertBefore(n.firstChild,box)}
-  box.querySelector("button").onclick=function(e){e.stopPropagation();send()};
-  inp.addEventListener("keydown",function(e){if(e.key==="Enter")send()});
+/* ---------- 한국어 ---------- */
+D.ko = {
+ html:"ko", title:"변원식｜소라의 물건",
+ ui:{h1:"소라의 물건",sub:"책상 위에 승차권 두 장이 있다.",aTag:"NIGHT BUS N7",aTitle:"51분",aTime:"02:00　6번가 → 동항 차고지",aDone:"탑승함",
+  bTag:"딸기 케이크 ×1",bTitle:"그녀가 너에게 보낸 마지막 메시지",bTime:"12/21　성동공원묘지",bDone:"읽음",
+  foot:"두 장을 다 보면, 책상 위에 물건이 하나 더 생긴다.<br>진행 상황은 이 기기의 브라우저에 저장됩니다. 기기를 바꾸거나 인터넷 사용 기록을 지우면 처음부터 다시 시작됩니다.<br>이 페이지는 전체 이용가입니다. HeartBeat・Caveduck의 캐릭터는 성인용으로 만 18세 이상만 이용할 수 있으며, 모든 캐릭터는 성인입니다.",
+  tap:"▾ 탭하기",back:"책상으로 돌아가기",ok:"확인",sent:"전송됨",
+  hb:function(l){return "HeartBeat에서 "+l},duck:function(l){return "Caveduck에서 "+l},
+  loot1:"N7 NIGHT BUS<b>51:00</b>6번가 → 동항",loot2:"딸기 케이크<br>6인치",
+  wake:"깨우기",wake1:"어깨를 살짝 움직였다. 그는 깨지 않고 미간을 한 번 찌푸리더니, 다시 가라앉았다.",wake2:"여전히 깨지 않는다. 손을 무릎 위로 되돌렸다.",
+  sleepLines:["앞자리 인부들이 내렸다.","코트 어깨가 조금 젖었다.","기사가 백미러를 한 번 보고는, 아무 말도 하지 않았다.","그의 숨이 아주 느렸다."],
+  hisLabel:"이 번호, 폰에 뭐라고 저장할래?",hisPh:"예: 버스 그 사람",hisDef:"버스의 그 사람",
+  soraLabel:"네 폰에서 그녀는 뭐라고 저장돼 있어?",soraPh:"소라",soraDef:"소라",soraHead:"전송됨・읽지 않음",
+  replied:"답장함",age:function(n){return "그녀 "+n+"살"},
+  minePh:"그녀에게 보내기",mineBtn:"전송",
+  fold:"(접힌 메시지) 열기",last:"올해 생일엔 네가 케이크 가져와. 딸기로. 다른 건 안 돼.",lastAfter:"읽음. 너는 답하지 않았다.",
+  rcTitle:"나으면 할 것들",rc1:"1. 욕실 금 간 타일, 네가 직접 갈 것. 사람 부르기 금지",rc3:"3. 지면층 심야버스, 처음부터 끝까지 한 번 타 보기",rc10:"10. 한 번이라도 여덟 시간 넘게 자기",
+  date:"12월 21일　월요일"
+ },
+ mine:[["10/23",'<div class="pic">［사진］ 빈소 밖 조화. 흔들려서 흐릿하다.</div>'],["10/23","오늘 걔한테 욕했어"],["12/21","생일 축하해"],["2/14","국숫집 이모가 밥 먹으러 오래 안 갔어"],["6/03","나 어제 취했어"],["10/21","일 년이다"],["10/21","너 대체 무슨 생각이었어"]],
+ A:function(){return [
+  {k:"scene",c:"bus"},
+  "새벽 두 시, 6번가.",
+  "정류장 아래서 이십 분을 기다려 온 건 지면층 심야버스였다. 천장 형광등은 반쯤 나가서, 남은 몇 개가 머리 위에서 깜빡였다. 히터 송풍구에서 먼지 타는 냄새가 났다.",
+  "기사까지 일곱 명. 야간 근무를 마친 인부 둘이 앞자리에 기대 자고 있었고, 할머니 한 분은 반듯하게 갠 담요를 끌어안고 있었다. 맨 뒷줄 창가에 남자 하나. 캐시미어 스웨터, 소매엔 보풀이 일었고, 오른손목에는 하도 빨아서 분홍빛이 다 된 빨간 머리끈.",
+  {k:"pn",h:"남은 자리는 그 옆 하나뿐이었다."},
+  {k:"ch",o:[
+   {l:"앉는다",r:["그가 눈을 들어 한 번 보더니, 말없이 창가 쪽으로 몸을 옮겼다."]},
+   {l:"그냥 서 있는다",r:["교차로에서 버스가 급정거했다. 몸이 뒤로 쏠리면서 그대로 그 자리에 주저앉았다. 그가 눈을 들어 한 번 보더니, 말없이 창가 쪽으로 몸을 옮겼다."]}]},
+  {k:"scene",c:"bus"},
+  "11번가.",
+  "창밖으로 회백색 건물이 지나갔다. 간판은 없고, 입구의 가로등만 눈이 시리게 하얬다. 입구에서 길모퉁이까지 줄이 이어져 있었다. 접이식 의자에 앉은 사람, 침낭을 두른 사람, 보온병을 안고 바람 속에 선 사람.",
+  {k:"pn",h:"담요를 안은 할머니가 이 정류장에서 내려, 줄 맨 끝에 가서 섰다. 옆의 남자는 버스가 모퉁이를 돌아 거리가 끊길 때까지 계속 그쪽을 보고 있었다.",ms:900},
+  {k:"ch",o:[
+   {l:"저기가 어디예요",r:[{k:"say",h:"「줄 서는 곳.」"},"그는 시선을 거두고 주머니에 손을 넣어, 껌 포장 은박을 두 번 만지작거렸다. 꺼내지는 않았다."]},
+   {l:"묻지 않는다",r:["그는 시선을 거두고 주머니에 손을 넣어, 껌 포장 은박을 두 번 만지작거렸다. 꺼내지는 않았다."]}]},
+  {k:"scene",c:"dark"},
+  "그가 잠들었다.",
+  "처음엔 창에 기대 있던 머리가, 버스가 이음매를 넘으며 한 번 덜컹하자 천천히 어깨 위로 기울어 왔다. 무거웠다. 우디한 향수 냄새, 그 밑에 싸구려 레몬 샴푸 냄새가 조금 섞여 있었다.",
+  {k:"fn",f:sleepTimer},
+  {k:"scene",c:"bus"},
+  "종점, 동항 차고지. 급정거에 버스 전체가 앞으로 고꾸라질 듯 쏠렸다.",
+  "그가 깼다. 뺨 밑의 천을 먼저 느끼고 이 초쯤 멍하니 있다가, 똑바로 앉았다. 제일 먼저 한 일은 시계를 보는 것. 그는 한 번 더 봤다.",
+  {k:"say",h:"「손님, 종점입니다.」"},
+  "기사의 말투엔 이미 짜증이 묻어 있었다.",
+  {k:"say",h:"「죄송합니다.」"},
+  "목소리가 조금 잠겨 있었다. 그는 셔츠 주머니에서 가죽 수첩을 꺼내 한 장을 찢고, 번호를 적어 내밀었다. 종이를 내민 그 손, 약지의 결혼반지는 닳아서 한 바퀴가 뿌옇게 바래 있었다.",
+  {k:"say",h:"「코트는 세탁 맡기고, 청구서 보내요.」"},
+  "그는 앞문으로 걸어가 발판에 올라서다 멈추고, 돌아봤다.",
+  {k:"say",h:"「매일 이 버스 타요.」"},
+  {k:"say",h:"「내일도요.」"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:hisName},
+  {k:"night",h:"첫째 밤　23:40"},
+  {k:"sms",o:[
+   {l:"세탁 맡겼어요. 32,000원.",r:[{k:"him",h:"받았어요."},{k:"him",h:"보냈어요. 40,000. 나머진 이자."}]},
+   {l:"괜찮아요. 어차피 빨려던 코트예요.",r:[{k:"him",h:"받아요."},{k:"him",h:"안 받으면 계속 신경 쓰여요."}]},
+   {l:"어제 51분 잤어요.",r:[{k:"him",h:"알아요."},{k:"him",h:"청구서."}]}]},
+  {k:"night",h:"둘째 밤　01:52"},
+  {k:"him",h:"오늘 6번가에서 누가 토했어요.",ms:600},
+  {k:"him",h:"뒤에 앉아요."},
+  {k:"sms",o:[
+   {l:"버스예요?",r:[{k:"him",h:"네. 맨 뒷줄."}]},
+   {l:"오늘은 못 잤어요?",r:[{k:"him",h:"12분."},{k:"him",h:"나쁘지 않네요."}]},
+   {l:"알려 줘서 고마워요.",r:[{k:"him",h:"네."}]}]},
+  {k:"night",h:"셋째 밤　00:15"},
+  {k:"him",h:'<div class="pic">［사진］ 베란다의 레몬나무 화분. 잎이 듬성듬성하다. 휘어진 가지 하나가 빨간 머리끈으로 지지대에 묶여 있다.</div>',ms:700},
+  {k:"sms",o:[
+   {l:"이게 뭐예요?",r:[{k:"him",h:"레몬나무. 아직 꽃 안 폈어요."},{k:"him",h:"잘못 보냈어요."}]},
+   {l:"죽어 가는 것 같은데요.",r:[{k:"him",h:"아니에요."},{k:"him",h:"작년 겨울이 더 그랬어요."}]},
+   {l:"(답장 안 함)",r:[{k:"night",h:"10분 후"},{k:"him",h:"잘못 보냈어요."}]}]},
+  {k:"sms",o:[{l:"오늘도 버스 타요?",r:[{k:"him",h:"6번가. 두 시."}]}]},
+  {k:"wait"},
+  {k:"scene",c:"bus"},
+  "셋째 밤, 6번가에서 버스에 올랐다. 그는 이미 맨 뒷줄에 앉아 있었고, 옆자리는 비어 있었다.",
+  "이번엔 자지 않았다. 내내 창밖을 봤고, 11번가를 지날 때는 유난히 오래 봤다.",
+  "종점. 그가 일어서다 수첩이 주머니에서 떨어져 발치에 펼쳐졌다. 여러 번 접힌 약국 영수증 한 장이 미끄러져 나왔다. 뒷면에 손글씨. 여자 글씨였다. 동글동글하고, 조금 삐뚤었다.",
+  {k:"fn",f:receipt},
+  {k:"wait"},
+  "제대로 보기도 전에, 그가 허리를 숙여 영수증을 빼 가더니 접어서 수첩에 다시 끼웠다. 수첩에는 케이크 가게 픽업 전표도 끼워져 있었다. 날짜는 12/21. 그가 수첩을 덮었다.",
+  {k:"say",h:"「고마워요.」"},
+  "그는 버스에서 내려 정류장 아래 섰다. 주머니에 손을 넣은 채, 가지 않았다.",
+  {k:"scene",c:"black"},
+  "지난 일 년, 그가 네 시간 넘게 잔 밤은 하루도 없었다.",
+  "그날, 당신 옆에서, 그는 51분을 잤다.",
+  {k:"pn",h:"이야기는 여기서 시작된다.",ms:400},
+  {k:"fn",f:function(){ending("A","이 버스 타기")}}
+ ]},
+ B:function(){return [
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("08:00")}},
+  {k:"html",h:'<div class="notif"><small>캘린더</small>소라 생일 🎂</div>',ms:900},
+  {k:"html",h:'<div class="notif"><small>베이커리</small>예약하신 딸기 케이크(6인치), 오늘 오후 3시부터 수령 가능합니다.</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraName},
+  {k:"fn",f:mine},
+  {k:"html",h:'<div class="night">위로 올리면, 그녀가 있던 때.</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraHead2},
+  Y(22),
+  P("［사진］ 중고시장, 초록색 코트. 그걸 입고 노점 앞에서 빙그르 도는 그녀. 가격표가 아직 소매에 달려 있다."),
+  S("3만 8천"),S("초록색"),S("나 미쳤나 봐"),Rp(),
+  {k:"wait"},
+  Y(23),
+  S("나 오늘 스포츠카에 페인트 부었어"),S("하늘색"),S("차 주인이 욕하는데 얼굴은 꽤 괜찮아 아깝게도 대도련님"),Rp(),
+  S("걔가 학교로 변호사를 보냈어"),S("변호사한테 세차비 청구서 들려서 돌려보냈지 ㅋㅋㅋㅋㅋㅋ"),Rp(),
+  {k:"wait"},
+  S("오늘 저녁 우리 집에서 밥 먹어"),S("걔도 와"),S("심사 금지"),Rp(),S("……벌써 심사 중이지 너 입력 중인 거 다 보여"),
+  {k:"wait"},
+  Y(24),
+  S("나 결혼했어"),S("구청에서 그 초록 코트 입고"),S("욕하지 마"),Rp(),
+  {k:"wait"},
+  Y(26),
+  P("［사진］ 냉장고 문에 붙은 못생긴 고양이 그림. 표정이 엄청 얄밉다."),
+  S("싸웠어 이건 사과"),S("걔가 수도꼭지 고친다더니 망가뜨렸어 일 년은 놀릴 거야"),Rp(),
+  {k:"wait"},
+  Y(27),
+  S("걔네 집 사람들은 밥 먹을 때마다 내 배만 봐"),S("웃으면서 받아치는데 집에 오면 잠이 안 와"),S("대도련님한텐 말하지 마"),Rp(),
+  {k:"wait"},
+  Y(29),
+  S("허리 아픈 지 몇 달 됐어"),S("걔한테 말하지 마 분명 자기네 병원으로 끌고 갈 거야"),S("내가 걔네 집에서 사 온 사람도 아니고"),Rp(),
+  {k:"wait"},
+  {k:"html",h:'<div class="call"><span>📞 음성 통화　23:14</span></div>'},
+  {k:"wait"},
+  S("머리 내가 밀었어"),
+  P("［사진］ 털모자. 이마랑 브이 하는 한 손만 찍혀 있다."),
+  S("예쁘지"),Rp(),
+  {k:"wait"},
+  S("대도련님은 말이야 내가 먼저 가면 분명 하루하루를 업무 시트처럼 살 거야"),S("나 리스트 쓰는 중이야"),
+  P("［사진］ 병원 침대의 흰 시트 위, 약국 영수증. 한 귀퉁이만 찍혀서 글씨는 안 보인다."),
+  S("슬퍼할 틈도 없이 바쁘게 만들 거야"),Rp(),
+  {k:"wait"},
+  Y(30),
+  {k:"fn",f:lastOne},
+  {k:"wait"},
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("15:30")}},
+  {k:"html",h:'<div class="notif"><small>베이커리</small>주문하신 딸기 케이크가 준비되었습니다. 오늘 중으로 찾아가 주세요.</div>',ms:600},
+  {k:"wait"},
+  {k:"scene",c:"grave"},
+  "성동공원묘지 언덕엔 해가 없었다. 구름이 낮게 깔려 있었다. 케이크 상자를 들고 오르는 동안, 자갈이 발밑에서 소리를 냈다.",
+  "셋째 줄 맨 끝. 작은 비석에 삐뚤어진 레몬 하나가 새겨져 있다.",
+  "비석 앞에 누군가 무릎을 꿇고 있었다.",
+  "낡은 스웨터, 무릎은 진흙에 박혀 있고, 작은 모종삽으로 얼어붙은 흙을 파고 있다. 그 옆에 다 죽어 가는 레몬나무 묘목 화분 하나.",
+  "스웨터 주머니 밖으로 승차권 한 귀퉁이가 삐져나와 있다. N7이라고 찍혀 있다.",
+  {k:"scene",c:"black"},
+  "열네 달 전, 그녀의 장례식장에서 너는 모두가 보는 앞에서 그에게 욕을 퍼부었다.",
+  "오늘은 그녀의 생일이다.",
+  {k:"pn",h:"이야기는 여기서 시작된다.",ms:400},
+  {k:"fn",f:function(){ending("B","올라가기")}}
+ ]}
+};
+
+/* ---------- 日本語 ---------- */
+D.ja = {
+ html:"ja", title:"ビョン・ウォンシク｜ソラのもの",
+ ui:{h1:"ソラのもの",sub:"机の上に、切符が二枚。",aTag:"NIGHT BUS N7",aTitle:"五十一分",aTime:"02:00　六番街 → 東港車庫",aDone:"乗車済み",
+  bTag:"いちごケーキ ×1",bTitle:"彼女があなたに送った最後のメッセージ",bTime:"12/21　城東墓地",bDone:"既読",
+  foot:"二枚とも見ると、机の上にひとつ物が増える。<br>進行状況はこの端末のブラウザに保存されます。端末を変えたり閲覧データを消したりすると、最初からになります。<br>このページは全年齢向けです。HeartBeat・Caveduck のキャラクターは成人向けで、18歳以上限定です。登場人物はすべて成人です。",
+  tap:"▾ タップ",back:"机に戻る",ok:"OK",sent:"送信済み",
+  hb:function(l){return "HeartBeat で"+l},duck:function(l){return "Caveduck で"+l},
+  loot1:"N7 NIGHT BUS<b>51:00</b>六番街 → 東港",loot2:"いちごケーキ<br>6号",
+  wake:"起こす",wake1:"肩を少し動かしてみた。彼は起きず、一度だけ眉をひそめて、また沈んでいった。",wake2:"やっぱり起きない。手を膝の上に戻した。",
+  sleepLines:["前の席の作業員たちが降りた。","コートの肩が、少し湿っている。","運転手がルームミラーをちらりと見て、何も言わなかった。","彼の呼吸は、とてもゆっくりだった。"],
+  hisLabel:"この番号、スマホになんて登録する？",hisPh:"例：バスの人",hisDef:"バスの人",
+  soraLabel:"あなたのスマホで、彼女はなんて登録されてる？",soraPh:"ソラ",soraDef:"ソラ",soraHead:"送信済み・未読",
+  replied:"返信済み",age:function(n){return "彼女 "+n+"歳"},
+  minePh:"彼女に送る",mineBtn:"送信",
+  fold:"（折りたたまれたメッセージ）開く",last:"今年の誕生日、ケーキはあんたが持ってきて。いちごの。ほかのはダメ。",lastAfter:"既読。あなたは返さなかった。",
+  rcTitle:"治ったらやること",rc1:"1. お風呂のひび割れたタイル、自分で替えること。業者禁止",rc3:"3. 地上層の夜行バスに、始発から終点まで一回乗ること",rc10:"10. 一回でいいから八時間以上寝ること",
+  date:"12月21日（月）"
+ },
+ mine:[["10/23",'<div class="pic">［写真］斎場の外の花輪。ぶれている。</div>'],["10/23","今日あいつを怒鳴った"],["12/21","誕生日おめでとう"],["2/14","麺屋のおばちゃんに食べにおいでって言われた 行かなかった"],["6/03","昨日酔っぱらった"],["10/21","一年だね"],["10/21","あんた何考えてたの"]],
+ A:function(){return [
+  {k:"scene",c:"bus"},
+  "午前二時、六番街。",
+  "停留所の下で二十分待って、やって来たのは地上層の夜行バスだった。天井の蛍光灯は半分切れていて、残りが頭の上でちかちか瞬く。暖房の吹き出し口から、焦げた埃の匂いがした。",
+  "運転手を入れて七人。夜勤明けの作業員が二人、前の席にもたれて眠っている。きっちり四角に畳んだ毛布を抱えたおばあさんが一人。いちばん後ろの窓際に、男が一人。カシミアのセーター、袖口は毛玉だらけで、右手首には洗いすぎてほとんどピンクになった赤いヘアゴム。",
+  {k:"pn",h:"空いているのは、彼の隣だけだった。"},
+  {k:"ch",o:[
+   {l:"座る",r:["彼は一度だけ目を上げてこちらを見ると、何も言わずに窓のほうへ詰めた。"]},
+   {l:"立っていればいい",r:["交差点でバスが急ブレーキをかけ、体が後ろに持っていかれて、そのままその席に尻もちをついた。彼は一度だけ目を上げてこちらを見ると、何も言わずに窓のほうへ詰めた。"]}]},
+  {k:"scene",c:"bus"},
+  "十一番街。",
+  "窓の外を灰白色の建物が流れていく。看板はなく、入口の街灯だけが目に痛いほど白い。入口から角まで、人が並んでいた。折りたたみ椅子に座る人、寝袋にくるまる人、魔法瓶を抱えて風の中に立つ人。",
+  {k:"pn",h:"毛布のおばあさんがこの停留所で降り、列のいちばん後ろに並んだ。隣の男はずっとそれを見ていた。バスが角を曲がって、街並みが切れるまで。",ms:900},
+  {k:"ch",o:[
+   {l:"あそこは何？",r:[{k:"say",h:"「並ぶところ。」"},"彼は視線を戻し、ポケットに手を入れて、ガムのアルミ包装を二回つまんだ。出しはしなかった。"]},
+   {l:"聞かない",r:["彼は視線を戻し、ポケットに手を入れて、ガムのアルミ包装を二回つまんだ。出しはしなかった。"]}]},
+  {k:"scene",c:"dark"},
+  "彼が眠った。",
+  "最初は窓にもたれていた頭が、継ぎ目を越えてひとつ揺れたのをきっかけに、ゆっくり肩へ傾いてきた。重い。ウッディ系の香水の匂い、その下に安いレモンシャンプーの匂いが少し混じっていた。",
+  {k:"fn",f:sleepTimer},
+  {k:"scene",c:"bus"},
+  "終点、東港車庫。急ブレーキで、車内ごと前につんのめる。",
+  "彼が目を覚ました。頬の下の布地に気づいて二秒ほど固まり、座り直す。最初にしたのは腕時計を見ることだった。もう一度見た。",
+  {k:"say",h:"「お客さん、終点ですよ。」"},
+  "運転手の声は、もう苛立っていた。",
+  {k:"say",h:"「すみません。」"},
+  "少しかすれた声だった。シャツの胸ポケットから革の手帳を出し、一枚破って番号を書き、差し出してくる。紙を持つその手の薬指で、結婚指輪がぐるりと白く擦れて曇っていた。",
+  {k:"say",h:"「コート、クリーニングに出して。請求は俺に。」"},
+  "彼は前のドアまで歩き、ステップに足をかけたところで止まって、振り返った。",
+  {k:"say",h:"「毎日この便に乗ってる。」"},
+  {k:"say",h:"「明日も。」"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:hisName},
+  {k:"night",h:"一晩目　23:40"},
+  {k:"sms",o:[
+   {l:"クリーニング出しました。3200。",r:[{k:"him",h:"受け取った。"},{k:"him",h:"送った。4000。多い分は利子。"}]},
+   {l:"いいです、どうせ洗うつもりだったので。",r:[{k:"him",h:"払う。"},{k:"him",h:"受け取ってもらえないと、ずっと気になる。"}]},
+   {l:"昨日、51分寝てましたよ。",r:[{k:"him",h:"知ってる。"},{k:"him",h:"請求書。"}]}]},
+  {k:"night",h:"二晩目　01:52"},
+  {k:"him",h:"今日、六番街で誰か吐いてた。",ms:600},
+  {k:"him",h:"後ろに座れ。"},
+  {k:"sms",o:[
+   {l:"今バスですか？",r:[{k:"him",h:"ああ。いちばん後ろ。"}]},
+   {l:"今日は眠れなかったんですか？",r:[{k:"him",h:"12分。"},{k:"him",h:"悪くない。"}]},
+   {l:"教えてくれてありがとう。",r:[{k:"him",h:"ああ。"}]}]},
+  {k:"night",h:"三晩目　00:15"},
+  {k:"him",h:'<div class="pic">［写真］ベランダのレモンの鉢植え。葉はまばら。曲がった枝が一本、赤いヘアゴムで支柱に結ばれている。</div>',ms:700},
+  {k:"sms",o:[
+   {l:"これ何ですか？",r:[{k:"him",h:"レモンの木。まだ花は咲いてない。"},{k:"him",h:"送り先間違えた。"}]},
+   {l:"枯れかけてません？",r:[{k:"him",h:"いや。"},{k:"him",h:"去年の冬のほうがひどかった。"}]},
+   {l:"（返信しない）",r:[{k:"night",h:"十分後"},{k:"him",h:"送り先間違えた。"}]}]},
+  {k:"sms",o:[{l:"今日もバスですか",r:[{k:"him",h:"六番街。二時。"}]}]},
+  {k:"wait"},
+  {k:"scene",c:"bus"},
+  "三晩目、六番街でバスに乗った。彼はもういちばん後ろに座っていて、隣の席は空いていた。",
+  "今度は眠らなかった。ずっと窓の外を見ていて、十一番街を通るときは、ひときわ長く見ていた。",
+  "終点。立ち上がった拍子に手帳がポケットから落ちて、足もとで開いた。何度も折り畳まれた薬局のレシートが一枚、滑り出る。裏には手書きの文字。女の子の字で、丸くて、少し傾いている。",
+  {k:"fn",f:receipt},
+  {k:"wait"},
+  "よく見る前に、彼が屈んでレシートを抜き取り、畳んで手帳に挟み直した。手帳にはケーキ屋の受け取り票も挟まっていて、日付は 12/21。彼は手帳を閉じた。",
+  {k:"say",h:"「どうも。」"},
+  "彼はバスを降りて、停留所の下に立った。ポケットに手を入れたまま、立ち去らなかった。",
+  {k:"scene",c:"black"},
+  "この一年、彼が四時間以上眠れた夜は一度もなかった。",
+  "あの日、あなたの隣で、彼は五十一分眠った。",
+  {k:"pn",h:"物語は、ここから始まる。",ms:400},
+  {k:"fn",f:function(){ending("A","この便に乗る")}}
+ ]},
+ B:function(){return [
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("08:00")}},
+  {k:"html",h:'<div class="notif"><small>カレンダー</small>ソラ 誕生日 🎂</div>',ms:900},
+  {k:"html",h:'<div class="notif"><small>ベーカリー</small>ご予約のいちごケーキ（6号）、本日15:00よりお受け取りいただけます。</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraName},
+  {k:"fn",f:mine},
+  {k:"html",h:'<div class="night">上にスクロールすると、彼女がいた頃。</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraHead2},
+  Y(22),
+  P("［写真］フリマの緑のコート。それを着て、屋台の前でくるっと回る彼女。値札がまだ袖にぶら下がっている。"),
+  S("3800"),S("緑"),S("私、頭おかしいかな"),Rp(),
+  {k:"wait"},
+  Y(23),
+  S("今日スポーツカーにペンキぶちまけた"),S("空色"),S("持ち主にキレられてる 顔はけっこういいのに 惜しいことに御曹司"),Rp(),
+  S("あいつ学校に弁護士よこしたんだけど"),S("弁護士に洗車代の請求書持たせて帰した ははははは"),Rp(),
+  {k:"wait"},
+  S("今夜うちでごはん食べよ"),S("あいつも来る"),S("審査禁止"),Rp(),S("……もう審査してるでしょ 入力中なの見えてるから"),
+  {k:"wait"},
+  Y(24),
+  S("結婚した"),S("区役所で あの緑のやつ着て"),S("怒らないで"),Rp(),
+  {k:"wait"},
+  Y(26),
+  P("［写真］冷蔵庫のドアに貼られた不細工な猫の絵。表情がやたら腹立つ。"),
+  S("ケンカした これはお詫び"),S("あいつ蛇口直そうとして壊した 一年は笑う"),Rp(),
+  {k:"wait"},
+  Y(27),
+  S("あいつの家の人たち ごはんのたびに私のお腹見てくる"),S("笑って言い返すんだけど 家に帰ると眠れない"),S("御曹司には言わないで"),Rp(),
+  {k:"wait"},
+  Y(29),
+  S("腰がずっと痛い もう何か月も"),S("あいつには言わないで 絶対あいつの家の病院に引きずってかれる"),S("私はあの家に買われたわけじゃないし"),Rp(),
+  {k:"wait"},
+  {k:"html",h:'<div class="call"><span>📞 音声通話　23:14</span></div>'},
+  {k:"wait"},
+  S("髪 自分で剃った"),
+  P("［写真］ニット帽。おでこと、ピースする片手だけ写っている。"),
+  S("似合うでしょ"),Rp(),
+  {k:"wait"},
+  S("御曹司ってさ 私が先に逝ったら 絶対毎日を作業表みたいに過ごすよ"),S("リスト書いてるの"),
+  P("［写真］病院のベッドの白いシーツの上に、薬局のレシート。端っこしか写っていなくて、字は読めない。"),
+  S("悲しむ暇もないくらい忙しくさせてやる"),Rp(),
+  {k:"wait"},
+  Y(30),
+  {k:"fn",f:lastOne},
+  {k:"wait"},
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("15:30")}},
+  {k:"html",h:'<div class="notif"><small>ベーカリー</small>ご注文のいちごケーキができあがりました。本日中にお受け取りください。</div>',ms:600},
+  {k:"wait"},
+  {k:"scene",c:"grave"},
+  "城東墓地の丘に、陽は差していなかった。雲が低く垂れこめている。ケーキの箱を提げて登っていくと、砂利が靴の下で鳴った。",
+  "三列目のいちばん端。小さな墓石に、いびつなレモンがひとつ彫られている。",
+  "墓の前に、誰かがひざまずいていた。",
+  "古いセーター。膝は泥に沈み、小さなシャベルで凍った土を掘っている。そばには、枯れかけたレモンの苗木の鉢。",
+  "セーターのポケットから、切符の端がのぞいていた。N7 と印字されている。",
+  {k:"scene",c:"black"},
+  "十四か月前、彼女の葬儀で、あなたはみんなの前で彼を罵った。",
+  "今日は、彼女の誕生日だ。",
+  {k:"pn",h:"物語は、ここから始まる。",ms:400},
+  {k:"fn",f:function(){ending("B","登っていく")}}
+ ]}
+};
+
+/* ---------- English ---------- */
+D.en = {
+ html:"en", title:"Byeon Won-sik | Sora's Things",
+ ui:{h1:"Sora's Things",sub:"Two ticket stubs on the desk.",aTag:"NIGHT BUS N7",aTitle:"Fifty-One Minutes",aTime:"02:00　6th St → East Harbor Depot",aDone:"Ridden",
+  bTag:"STRAWBERRY CAKE ×1",bTitle:"The Last Message She Sent You",bTime:"12/21　Seongdong Cemetery",bDone:"Read",
+  foot:"See both, and something new appears on the desk.<br>Progress is saved in this device's browser. Switching devices or clearing your browsing data starts you over.<br>This page is for all ages. The character cards on HeartBeat and Caveduck are adult content, 18+ only. All characters are adults.",
+  tap:"▾ Tap",back:"Back to the desk",ok:"OK",sent:"Delivered",
+  hb:function(l){return l+" on HeartBeat"},duck:function(l){return l+" on Caveduck"},
+  loot1:"N7 NIGHT BUS<b>51:00</b>6th St → E. Harbor",loot2:"Strawberry cake<br>6 inch",
+  wake:"Wake him",wake1:"You move your shoulder a little. He doesn't wake. His brow creases once, and he sinks back down.",wake2:"Still asleep. You put your hand back on your knee.",
+  sleepLines:["The workers up front got off.","The shoulder of your coat is a little damp.","The driver glanced in the mirror and said nothing.","His breathing is very slow."],
+  hisLabel:"What will you save this number as?",hisPh:"e.g. Bus Guy",hisDef:"The man on the bus",
+  soraLabel:"What's her name in your phone?",soraPh:"Sora",soraDef:"Sora",soraHead:"Delivered · Not read",
+  replied:"You replied",age:function(n){return "She's "+n},
+  minePh:"Send to her",mineBtn:"Send",
+  fold:"(Folded message) Tap to open",last:"This year, you bring the cake. Strawberry. Nothing else.",lastAfter:"Read. You never replied.",
+  rcTitle:"Things to do when I get better",rc1:"1. Replace the cracked bathroom tile yourself. No calling anyone.",rc3:"3. Ride a Ground Level night bus once, end to end.",rc10:"10. Sleep more than eight hours. Once.",
+  date:"Monday, December 21"
+ },
+ mine:[["10/23",'<div class="pic">[Photo] The wreaths outside the funeral hall. Blurry.</div>'],["10/23","i yelled at him today"],["12/21","happy birthday"],["2/14","the noodle shop lady told me to come eat. i didn't go"],["6/03","i got drunk yesterday"],["10/21","it's been a year"],["10/21","what were you thinking"]],
+ A:function(){return [
+  {k:"scene",c:"bus"},
+  "2 a.m. Sixth Street.",
+  "You waited twenty minutes under the stop sign, and what came was the Ground Level night bus. Half the ceiling tubes were dead; the rest flickered overhead. The heater vent breathed out a smell of burnt dust.",
+  "Seven people, counting the driver. Two workers off the night shift slumped asleep up front. An old woman hugging a blanket folded into a perfect square. In the last row by the window, a man. Cashmere sweater, the cuffs gone to pilling, and on his right wrist a red hair tie washed so many times it had nearly turned pink.",
+  {k:"pn",h:"The only empty seat was next to him."},
+  {k:"ch",o:[
+   {l:"Sit down",r:["He glanced up at you once, said nothing, and shifted toward the window."]},
+   {l:"Stand",r:["The bus braked hard at an intersection. You pitched backward and landed right in that seat. He glanced up at you once, said nothing, and shifted toward the window."]}]},
+  {k:"scene",c:"bus"},
+  "Eleventh Street.",
+  "A gray-white building slid past the window. No sign, just a streetlight over the door, so white it hurt. A line ran from the door to the corner. People on folding chairs, people wrapped in sleeping bags, people standing in the wind holding thermoses.",
+  {k:"pn",h:"The old woman with the blanket got off here and took her place at the very end of the line. The man beside you watched the whole time, until the bus turned and the street was cut off.",ms:900},
+  {k:"ch",o:[
+   {l:"What is that place?",r:[{k:"say",h:"“Where people wait in line.”"},"He pulled his eyes back, slid a hand into his pocket, and pinched the foil of a gum packet twice. He didn't take it out."]},
+   {l:"Don't ask",r:["He pulled his eyes back, slid a hand into his pocket, and pinched the foil of a gum packet twice. He didn't take it out."]}]},
+  {k:"scene",c:"dark"},
+  "He fell asleep.",
+  "At first his head rested on the window. Then the bus jolted over a seam, and it tipped, slowly, onto your shoulder. Heavy. Woody cologne, and under it a trace of cheap lemon shampoo.",
+  {k:"fn",f:sleepTimer},
+  {k:"scene",c:"bus"},
+  "Last stop, East Harbor Depot. A hard brake throws the whole bus forward.",
+  "He woke. Felt the fabric under his cheek, went still for two seconds, sat up. The first thing he did was check his watch. Then he checked it again.",
+  {k:"say",h:"“Sir. Last stop.”"},
+  "The driver's patience was already gone.",
+  {k:"say",h:"“Sorry.”"},
+  "His voice came out a little rough. He took a leather notebook from his shirt pocket, tore out a page, wrote a number, and held it out to you. On that hand, the wedding ring on his fourth finger had worn to a dull band all the way around.",
+  {k:"say",h:"“Get the coat cleaned. Send me the bill.”"},
+  "He walked to the front door, stepped onto the step, stopped, and looked back at you.",
+  {k:"say",h:"“I take this bus every night.”"},
+  {k:"say",h:"“Tomorrow too.”"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:hisName},
+  {k:"night",h:"Night one　23:40"},
+  {k:"sms",o:[
+   {l:"Got it cleaned. 32.",r:[{k:"him",h:"Received."},{k:"him",h:"Sent 40. The rest is interest."}]},
+   {l:"Don't worry, it needed a wash anyway.",r:[{k:"him",h:"I'll pay."},{k:"him",h:"If you don't take it, it'll keep bothering me."}]},
+   {l:"You slept 51 minutes yesterday.",r:[{k:"him",h:"I know."},{k:"him",h:"The bill."}]}]},
+  {k:"night",h:"Night two　01:52"},
+  {k:"him",h:"Someone threw up on Sixth Street today.",ms:600},
+  {k:"him",h:"Sit in the back."},
+  {k:"sms",o:[
+   {l:"Are you on the bus?",r:[{k:"him",h:"Yeah. Last row."}]},
+   {l:"No sleep today?",r:[{k:"him",h:"12 minutes."},{k:"him",h:"Not bad."}]},
+   {l:"Thanks for the heads-up.",r:[{k:"him",h:"Sure."}]}]},
+  {k:"night",h:"Night three　00:15"},
+  {k:"him",h:'<div class="pic">[Photo] A potted lemon tree on a balcony, the leaves thin. One crooked branch tied to its stake with a red hair tie.</div>',ms:700},
+  {k:"sms",o:[
+   {l:"What's this?",r:[{k:"him",h:"Lemon tree. Hasn't flowered yet."},{k:"him",h:"Wrong person."}]},
+   {l:"It looks like it's dying.",r:[{k:"him",h:"It's not."},{k:"him",h:"Last winter was worse."}]},
+   {l:"(Don't reply)",r:[{k:"night",h:"Ten minutes later"},{k:"him",h:"Wrong person."}]}]},
+  {k:"sms",o:[{l:"Are you on the bus tonight too",r:[{k:"him",h:"Sixth Street. Two o'clock."}]}]},
+  {k:"wait"},
+  {k:"scene",c:"bus"},
+  "On the third night, you board at Sixth Street. He's already in the last row, the seat beside him empty.",
+  "This time he doesn't sleep. He watches the window the whole way, and when they pass Eleventh Street, he looks for a long time.",
+  "Last stop. As he stands, his notebook drops from his pocket and falls open at your feet. A pharmacy receipt, folded and refolded many times, slides out. On the back, handwriting. A girl's handwriting, round and a little crooked.",
+  {k:"fn",f:receipt},
+  {k:"wait"},
+  "Before you can read it properly, he bends down, takes the receipt back, folds it, and presses it into the notebook. There's a cake shop pickup slip tucked in there too, dated 12/21. He closes the notebook.",
+  {k:"say",h:"“Thanks.”"},
+  "He gets off and stands under the stop sign, hands in his pockets. He doesn't leave.",
+  {k:"scene",c:"black"},
+  "In the past year, he hasn't slept more than four hours a night. Not once.",
+  "That day, next to you, he slept for fifty-one minutes.",
+  {k:"pn",h:"This is where the story begins.",ms:400},
+  {k:"fn",f:function(){ending("A","Ride this bus")}}
+ ]},
+ B:function(){return [
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("08:00")}},
+  {k:"html",h:'<div class="notif"><small>Calendar</small>Sora\'s birthday 🎂</div>',ms:900},
+  {k:"html",h:'<div class="notif"><small>Bakery</small>Your 6-inch strawberry cake is ready for pickup today from 3:00 PM.</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraName},
+  {k:"fn",f:mine},
+  {k:"html",h:'<div class="night">Scroll up, and she\'s still here.</div>'},
+  {k:"wait"},
+  {k:"scene",c:"phone"},
+  {k:"fn",f:soraHead2},
+  Y(22),
+  P("[Photo] A flea market, a green coat. She spins in it in front of the stall, the price tag still hanging from the sleeve."),
+  S("380"),S("green"),S("am i insane"),Rp(),
+  {k:"wait"},
+  Y(23),
+  S("i poured paint on a sports car today"),S("sky blue"),S("the owner is yelling at me. kind of good looking. shame he's a young master"),Rp(),
+  S("he sent a LAWYER to the school"),S("i sent the lawyer back with a bill for the car wash HAHAHAHAHA"),Rp(),
+  {k:"wait"},
+  S("come eat at my place tonight"),S("he'll be there"),S("no interrogating him"),Rp(),S("...you're already interrogating. i can see you typing"),
+  {k:"wait"},
+  Y(24),
+  S("i got married"),S("district office. wore the green one"),S("don't yell"),Rp(),
+  {k:"wait"},
+  Y(26),
+  P("[Photo] An ugly cat drawing stuck to the fridge door. Its face is extremely punchable."),
+  S("we fought. this is the apology"),S("he broke the faucet trying to fix it. i'm laughing for a year"),Rp(),
+  {k:"wait"},
+  Y(27),
+  S("his family stares at my stomach every time we eat"),S("i smile and talk back, then i get home and can't sleep"),S("don't tell young master"),Rp(),
+  {k:"wait"},
+  Y(29),
+  S("my back's been hurting for months"),S("don't tell him. he'll drag me to his family's hospital"),S("i'm not something his family bought"),Rp(),
+  {k:"wait"},
+  {k:"html",h:'<div class="call"><span>📞 Voice call　23:14</span></div>'},
+  {k:"wait"},
+  S("shaved my head myself"),
+  P("[Photo] A knit beanie. Just a forehead and one hand making a peace sign."),
+  S("looks good right"),Rp(),
+  {k:"wait"},
+  S("young master, if i go first, he's going to live every day like a spreadsheet"),S("i'm writing a list"),
+  P("[Photo] A pharmacy receipt on white hospital sheets. Only one corner in frame, the writing unreadable."),
+  S("i'm going to keep him too busy to be sad"),Rp(),
+  {k:"wait"},
+  Y(30),
+  {k:"fn",f:lastOne},
+  {k:"wait"},
+  {k:"scene",c:"lock"},
+  {k:"fn",f:function(){lockScreen("15:30")}},
+  {k:"html",h:'<div class="notif"><small>Bakery</small>Your strawberry cake is ready. Please pick it up today.</div>',ms:600},
+  {k:"wait"},
+  {k:"scene",c:"grave"},
+  "There's no sun on the hill at Seongdong Cemetery. The clouds hang low. You climb with the cake box, gravel crunching under your shoes.",
+  "Third row, the very end. A small headstone carved with a lopsided lemon.",
+  "Someone is kneeling in front of it.",
+  "An old sweater, knees sunk in the mud, digging at the frozen ground with a small trowel. Beside him, a potted lemon sapling, nearly dead.",
+  "A ticket stub pokes out of his sweater pocket. Printed on it: N7.",
+  {k:"scene",c:"black"},
+  "Fourteen months ago, at her funeral, you cursed him out in front of everyone.",
+  "Today is her birthday.",
+  {k:"pn",h:"This is where the story begins.",ms:400},
+  {k:"fn",f:function(){ending("B","Walk up to him")}}
+ ]}
+};
+
+/* ============== 語言 ============== */
+function pickLang(){
+  var s=get("lang","");if(D[s])return s;
+  var n=((navigator.languages&&navigator.languages[0])||navigator.language||"zh").toLowerCase();
+  if(n.indexOf("ko")===0)return "ko";if(n.indexOf("ja")===0)return "ja";if(n.indexOf("zh")===0)return "zh";return "en";
 }
-function lastOne(){return new Promise(function(r){
-  var f=add('<div class="bub sora fold">（摺起來的訊息）點開</div>');
-  f.onclick=function(e){e.stopPropagation();f.classList.remove("fold");f.textContent="今年生日，妳帶蛋糕來。草莓的。不准帶別的。";setTimeout(function(){add('<div class="st" style="text-align:left">已讀。妳沒有回。</div>');r()},900)};
-})}
+function applyLang(l){
+  LANG=l;U=D[l].ui;
+  document.documentElement.lang=D[l].html;document.title=D[l].title;
+  var ids=["h1","sub","aTag","aTitle","bTag","bTitle"];
+  ids.forEach(function(k){$("t_"+k).textContent=U[k]});
+  $("t_aTime").firstChild.nodeValue=U.aTime;$("t_bTime").firstChild.nodeValue=U.bTime;
+  $("doneA").textContent=U.aDone;$("doneB").textContent=U.bDone;
+  $("t_foot").innerHTML=U.foot;tap.textContent=U.tap;
+  [].forEach.call(document.querySelectorAll("#langs button"),function(b){b.classList.toggle("on",b.dataset.l===l)});
+}
+[].forEach.call(document.querySelectorAll("#langs button"),function(b){
+  b.onclick=function(){
+    var l=b.dataset.l;if(l===LANG)return;set("lang",l);
+    if($("stage").style.display==="block"){location.reload();return}   /* 劇情中切換：回桌面重來 */
+    applyLang(l);showDesk();
+  };
+});
 
 /* ============== 桌面 ============== */
 function showDesk(){
@@ -380,17 +896,18 @@ function showDesk(){
   var a=get("doneA",""),b=get("doneB","");
   $("doneA").hidden=!a;$("doneB").hidden=!b;
   var L=$("loot");L.innerHTML="";
-  if(a)L.insertAdjacentHTML("beforeend",'<div class="lt ticket mono paper">N7 NIGHT BUS<b>51:00</b>第六街 → 東港</div>');
-  if(b)L.insertAdjacentHTML("beforeend",'<div class="lt box paper">草莓蛋糕<br>6 吋</div>');
+  if(a)L.insertAdjacentHTML("beforeend",'<div class="lt ticket mono paper">'+U.loot1+'</div>');
+  if(b)L.insertAdjacentHTML("beforeend",'<div class="lt box paper">'+U.loot2+'</div>');
   if(a&&b)L.insertAdjacentHTML("beforeend",'<div class="lt cat paper"><svg viewBox="0 0 100 100" width="92" height="92"><g fill="none" stroke="#3a3020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 74 Q18 44 30 34 L26 14 L42 28 Q52 24 60 28 L74 12 L72 36 Q84 48 78 74 Q50 86 22 74Z"/><path d="M36 50 l8 3 M68 48 l-9 4"/><circle cx="40" cy="56" r="1.6" fill="#3a3020"/><circle cx="62" cy="55" r="1.6" fill="#3a3020"/><path d="M48 64 q3 3 6 0 M51 64 v4 q-5 5 -9 1 M51 68 q5 5 9 0"/><path d="M30 62 l-14 -2 M30 66 l-13 4 M72 62 l14 -3 M72 66 l13 3"/></g></svg></div>');
   window.scrollTo(0,0);
 }
 function start(route){
   $("desk").style.display="none";$("stage").style.display="block";$("timer").style.display="none";clear();window.scrollTo(0,0);
-  run(route==="A"?A:B);
+  run(route==="A"?D[LANG].A():D[LANG].B());
 }
 $("goA").onclick=function(){start("A")};
 $("goB").onclick=function(){start("B")};
+applyLang(pickLang());
 showDesk();
 </script>
 </body>
